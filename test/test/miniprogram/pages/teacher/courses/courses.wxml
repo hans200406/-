@@ -1,0 +1,54 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+        bindconfirm="doSearch"
+      />
+    </view>
+  </view>
+
+  <!-- 课程列表 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{filteredCourses.length === 0}}" class="empty">
+    <text class="empty-icon">📚</text>
+    <text>暂无开设课程</text>
+  </view>
+
+  <view wx:else class="course-list">
+    <view
+      wx:for="{{filteredCourses}}"
+      wx:key="id"
+      class="course-item"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+      data-course="{{item}}"
+    >
+      <!-- 左侧图标 -->
+      <view class="course-icon" style="background: {{item.coverColor}}">
+        <text class="icon-text">{{item.coverText}}</text>
+      </view>
+
+      <!-- 中间信息 -->
+      <view class="course-info">
+        <view class="info-top">
+          <text class="course-name">{{item.courseName || '未命名课程'}}</text>
+          <text wx:if="{{item.status === 'centralized'}}" class="tag pinned">置顶</text>
+        </view>
+        <text class="course-teacher">{{item.teacherName || ''}}</text>
+      </view>
+
+      <!-- 右侧箭头 -->
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

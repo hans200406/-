@@ -1,0 +1,38 @@
+<view class="container">
+  <!-- 类型切换 -->
+  <view class="type-tabs">
+    <view class="tab {{subTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab {{subTab === 'homework' ? 'active' : ''}}" bindtap="switchTab" data-tab="homework">作业</view>
+    <view class="tab {{subTab === 'exam' ? 'active' : ''}}" bindtap="switchTab" data-tab="exam">考试</view>
+  </view>
+
+  <!-- 可拖拽发布按钮 -->
+  <drag-btn page-key="homeworkList" bindtap="goToPublish" />
+
+  <!-- 列表 -->
+  <view wx:if="{{loading}}" class="empty-wrap"><text class="empty-text">加载中...</text></view>
+
+  <view wx:elif="{{filtered.length === 0}}" class="empty-wrap">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无记录</text>
+    <text class="empty-hint">点击右上角 + 发布</text>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{filtered}}" wx:key="id" class="item" bindtap="goToDetail" data-id="{{item.id}}" data-type="{{item.item_type}}">
+      <view class="i-left"><view class="i-icon {{item.item_type === 'homework' ? 'orange' : 'blue'}}">{{item.item_type === 'homework' ? '📝' : '📋'}}</view></view>
+      <view class="i-middle">
+        <view class="i-title-row">
+          <text class="i-title">{{item.title || (item.item_type === 'homework' ? '作业' : '考试')}}</text>
+          <text class="i-type-tag">{{item.item_type === 'homework' ? '作业' : '考试'}}</text>
+        </view>
+        <text class="i-meta">{{item.deadline || item.exam_date || '-'}}</text>
+        <text class="i-time">{{item.created_at || '-'}}</text>
+      </view>
+      <view class="i-right">
+        <text class="op-btn view" catchtap="goToDetail" data-id="{{item.id}}" data-type="{{item.item_type}}">查看</text>
+        <text class="op-btn del" catchtap="deleteItem" data-id="{{item.id}}" data-type="{{item.item_type}}">删除</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,99 @@
+<view class="container">
+  <view class="toolbar">
+    <text class="title">耗材管理</text>
+    <button class="add-btn" bindtap="onAdd" size="mini">+ 新增</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:if="{{!loading && consumables.length === 0}}" class="empty">暂无数据</view>
+
+  <view class="list">
+    <view class="card" wx:for="{{consumables}}" wx:key="id">
+      <view class="card-header">
+        <text class="card-title">{{item.name}}</text>
+        <view class="stock-tag {{item.warningThreshold && item.quantity <= item.warningThreshold ? 'tag-warn' : 'tag-normal'}}">
+          {{item.warningThreshold && item.quantity <= item.warningThreshold ? '库存不足' : '正常'}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <text class="label">编号：</text>
+          <text>{{item.code || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">型号：</text>
+          <text>{{item.model || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">类别：</text>
+          <text>{{item.category || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">库存：</text>
+          <text>{{item.quantity || 0}}{{item.unit || ''}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">预警阈值：</text>
+          <text>{{item.warningThreshold || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">位置：</text>
+          <text>{{item.location || '-'}}</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <button class="action-btn edit-btn" size="mini" bindtap="onEdit" data-item="{{item}}">编辑</button>
+        <button class="action-btn del-btn" size="mini" bindtap="onDelete" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 新增/编辑弹窗 -->
+<view wx:if="{{showModal}}" class="modal" catchtap="closeModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-header">
+      <text>{{editMode ? '编辑耗材' : '新增耗材'}}</text>
+      <text class="close-btn" bindtap="closeModal">✕</text>
+    </view>
+    <scroll-view scroll-y class="modal-body">
+      <view class="form-item">
+        <text class="label">名称 *</text>
+        <input placeholder="请输入耗材名称" value="{{formData.name}}" data-field="name" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">编号</text>
+        <input placeholder="请输入编号" value="{{formData.code}}" data-field="code" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">型号</text>
+        <input placeholder="请输入型号" value="{{formData.model}}" data-field="model" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">类别</text>
+        <input placeholder="请输入类别" value="{{formData.category}}" data-field="category" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">库存数量</text>
+        <input placeholder="请输入数量" type="number" value="{{formData.quantity}}" data-field="quantity" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">单位</text>
+        <input placeholder="如：个、瓶、kg" value="{{formData.unit}}" data-field="unit" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">预警阈值</text>
+        <input placeholder="低于此值将预警" type="number" value="{{formData.warningThreshold}}" data-field="warningThreshold" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">存放位置</text>
+        <input placeholder="请输入存放位置" value="{{formData.location}}" data-field="location" bindinput="onFormField"/>
+      </view>
+    </scroll-view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeModal">取消</button>
+      <button class="save-btn" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

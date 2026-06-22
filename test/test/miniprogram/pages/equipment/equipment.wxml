@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="search-bar">
+    <input 
+      placeholder="搜索设备名称" 
+      value="{{keyword}}"
+      bindinput="onKeywordInput"
+    />
+    <button bindtap="handleSearch">搜索</button>
+  </view>
+
+  <view wx:if="{{equipments.length > 0}}" class="equipment-list">
+    <view wx:for="{{equipments}}" class="equipment-item" bindtap="showBorrowModal" data-item="{{item}}">
+      <view class="equipment-header">
+        <text class="equipment-name">{{item.name}}</text>
+        <view class="equipment-status available">可借用</view>
+      </view>
+      <view class="equipment-info">
+        <text class="info-item">型号：{{item.model}}</text>
+        <text class="info-item">类别：{{item.category}}</text>
+        <text class="info-item">位置：{{item.location}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text>暂无可用设备</text>
+  </view>
+</view>
+
+<view wx:if="showModal" class="modal" bindtap="closeModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text>借用设备</text>
+      <text class="close-btn" bindtap="closeModal">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="equipment-detail">
+        <text class="detail-name">{{selectedEquipment.name}}</text>
+        <text class="detail-info">型号：{{selectedEquipment.model}}</text>
+      </view>
+      <view class="form-item">
+        <text class="label">借用用途</text>
+        <input placeholder="请输入借用用途" value="{{formData.purpose}}" bindinput="onPurposeInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">预计归还时间</text>
+        <picker mode="date" value="{{formData.returnDate}}" bindchange="onReturnDateChange">
+          <view class="picker-value">{{formData.returnDate || '请选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">备注</text>
+        <textarea placeholder="请输入备注信息" value="{{formData.remark}}" bindinput="onRemarkInput" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeModal">取消</button>
+      <button class="submit-btn" bindtap="submitBorrow">提交申请</button>
+    </view>
+  </view>
+</view>

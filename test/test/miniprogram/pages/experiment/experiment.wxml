@@ -1,0 +1,92 @@
+<view class="container">
+
+  <!-- ===== 教师端视图 ===== -->
+  <view wx:if="{{isTeacher}}">
+
+    <!-- 搜索框 -->
+    <view class="search-bar">
+      <view class="search-input-wrap">
+        <text class="search-icon">🔍</text>
+        <input
+          class="search-input"
+          placeholder="搜索"
+          value="{{keyword}}"
+          bindinput="onSearchInput"
+          confirm-type="search"
+          bindconfirm="doSearch"
+        />
+      </view>
+    </view>
+
+    <!-- 课程列表 -->
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{filteredCourses.length === 0}}" class="empty">
+      <text class="empty-icon">📚</text>
+      <text>暂无开设课程</text>
+    </view>
+
+    <view wx:else class="course-list-t">
+      <view
+        wx:for="{{filteredCourses}}"
+        wx:key="id"
+        class="course-item"
+        bindtap="goToTeacherDetail"
+        data-id="{{item.id}}"
+        data-course="{{item}}"
+      >
+        <view class="course-icon" style="background: {{item.coverColor}}">
+          <text class="icon-text">{{item.coverText}}</text>
+        </view>
+        <view class="course-info-t">
+          <view class="info-top">
+            <text class="course-name">{{item.courseName || '未命名课程'}}</text>
+            <text wx:if="{{item.status === 'centralized'}}" class="tag pinned">置顶</text>
+          </view>
+          <text class="course-teacher">{{item.teacherName || ''}}</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 学生端视图 ===== -->
+  <view wx:else>
+    <view class="page-header">
+      <text class="header-title">我学的课</text>
+      <text class="header-subtitle">共 {{studentCourses.length}} 门课程</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{studentCourses.length === 0}}" class="empty">
+      <text class="empty-icon">📚</text>
+      <text>暂无选课记录</text>
+    </view>
+
+    <view wx:else class="course-list-s">
+      <view wx:for="{{studentCourses}}" wx:key="id" class="course-card" bindtap="goToStudentDetail" data-id="{{item.id}}" data-type="{{item.scheduleType || item.schedule_type}}">
+        <view class="card-cover" style="background: {{item.coverColor}}">
+          <text class="cover-text">{{item.coverText}}</text>
+          <view class="card-badge {{'badge-' + item.status}}">
+            {{item.statusText}}
+          </view>
+        </view>
+        <view class="card-body">
+          <text class="course-name">{{item.courseName || '未命名课程'}}</text>
+          <text class="course-teacher">{{item.teacherName || '未知教师'}}</text>
+          <view class="course-info">
+            <text wx:if="{{item.className}}" class="info-tag">{{item.className}}</text>
+            <text wx:if="{{item.semesterName}}" class="info-tag">{{item.semesterName}}</text>
+          </view>
+        </view>
+        <view class="card-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+</view>

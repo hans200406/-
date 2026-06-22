@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 信息卡 -->
+  <view class="info-card">
+    <view class="info-header">
+      <text class="info-title">{{detail.title || '讨论'}}</text>
+      <text class="info-status {{detail.status === 'closed' ? 'status-ended' : 'status-active'}}">{{detail.status === 'closed' ? '已关闭' : '进行中'}}</text>
+    </view>
+    <text class="info-content">{{detail.content || ''}}</text>
+    <text class="info-time">发布时间：{{detail.created_at || '-'}}</text>
+
+    <view wx:if="{{detail.status !== 'closed'}}" class="action-row">
+      <view class="action-btn danger" bindtap="closeDiscussion">关闭讨论</view>
+      <view class="action-btn normal" bindtap="loadDetail">刷新</view>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stats-bar">
+    <text>选课学生 {{students.length}} 人</text>
+  </view>
+
+  <!-- 学生列表 -->
+  <view wx:if="{{loading}}" class="empty-wrap"><text class="empty-text">加载中...</text></view>
+  <view wx:elif="{{students.length === 0}}" class="empty-wrap"><text class="empty-text">暂无学生数据</text></view>
+  <view wx:else class="student-list">
+    <view wx:for="{{students}}" wx:key="student_id" class="student-row">
+      <view class="s-avatar" style="background: {{item._color}}">{{item._avatar}}</view>
+      <view class="s-info">
+        <text class="s-name">{{item.name || '-'}}</text>
+        <text class="s-no">{{item.no || '-'}}</text>
+      </view>
+      <text class="s-tag none">未参与</text>
+    </view>
+  </view>
+</view>

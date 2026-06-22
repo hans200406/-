@@ -1,0 +1,105 @@
+<view class="container">
+  <view class="toolbar">
+    <text class="title">设备管理</text>
+    <button class="add-btn" bindtap="onAdd" size="mini">+ 新增</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:if="{{!loading && equipments.length === 0}}" class="empty">暂无数据</view>
+
+  <view class="list">
+    <view class="card" wx:for="{{equipments}}" wx:key="id">
+      <view class="card-header">
+        <text class="card-title">{{item.name}}</text>
+        <view class="status-tag {{item.status === 0 ? 'tag-active' : (item.status === 3 ? 'tag-borrow' : 'tag-inactive')}}">
+          {{getStatusLabel(item.status)}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <text class="label">资产编号：</text>
+          <text>{{item.assetNo || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">型号：</text>
+          <text>{{item.model || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">类别：</text>
+          <text>{{item.category || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">数量：</text>
+          <text>{{item.quantity || '-'}}{{item.unit || ''}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">位置：</text>
+          <text>{{item.location || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">负责人：</text>
+          <text>{{item.responsiblePerson || '-'}}</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <button class="action-btn edit-btn" size="mini" bindtap="onEdit" data-item="{{item}}">编辑</button>
+        <button class="action-btn del-btn" size="mini" bindtap="onDelete" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 新增/编辑弹窗 -->
+<view wx:if="{{showModal}}" class="modal" catchtap="closeModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-header">
+      <text>{{editMode ? '编辑设备' : '新增设备'}}</text>
+      <text class="close-btn" bindtap="closeModal">✕</text>
+    </view>
+    <scroll-view scroll-y class="modal-body">
+      <view class="form-item">
+        <text class="label">名称 *</text>
+        <input placeholder="请输入设备名称" value="{{formData.name}}" data-field="name" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">资产编号</text>
+        <input placeholder="请输入资产编号" value="{{formData.assetNo}}" data-field="assetNo" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">型号</text>
+        <input placeholder="请输入型号" value="{{formData.model}}" data-field="model" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">类别</text>
+        <input placeholder="请输入类别" value="{{formData.category}}" data-field="category" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">数量</text>
+        <input placeholder="请输入数量" type="number" value="{{formData.quantity}}" data-field="quantity" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">单位</text>
+        <input placeholder="如：台、个" value="{{formData.unit}}" data-field="unit" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">位置</text>
+        <input placeholder="请输入存放位置" value="{{formData.location}}" data-field="location" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">负责人</text>
+        <input placeholder="请输入负责人" value="{{formData.responsiblePerson}}" data-field="responsiblePerson" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">状态</text>
+        <picker mode="selector" range="{{statusOptions}}" range-key="label" bindchange="onStatusChange">
+          <view class="picker-value">{{getStatusLabel(formData.status)}}</view>
+        </picker>
+      </view>
+    </scroll-view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeModal">取消</button>
+      <button class="save-btn" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

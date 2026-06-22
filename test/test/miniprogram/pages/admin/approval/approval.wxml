@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 子 Tab -->
+  <scroll-view class="sub-tabs" scroll-x>
+    <view wx:for="{{subTabs}}" wx:key="*this" class="sub-tab {{subTab === index ? 'active' : ''}}" data-idx="{{index}}" bindtap="switchSubTab">{{item}}</view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <view class="list-wrap">
+    <view wx:if="{{loading && list.length === 0}}" class="loading">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="empty">暂无待审批申请</view>
+    <view wx:else>
+      <view wx:for="{{list}}" wx:key="id" class="card">
+        <view class="card-header">
+          <text class="card-title">{{item.courseName || item.applicantName || item.title || '申请'}}</text>
+          <text class="status {{item.status === 'pending' ? 'pending' : ''}}">{{item.status || '待审批'}}</text>
+        </view>
+        <view class="card-body">
+          <text class="card-info" wx:if="{{item.applicant}}">申请人：{{item.applicant}}</text>
+          <text class="card-info" wx:if="{{item.roomName}}">实验室：{{item.roomName}}</text>
+          <text class="card-info" wx:if="{{item.date}}">日期：{{item.date}}</text>
+          <text class="card-info" wx:if="{{item.time}}">时间：{{item.time}}</text>
+          <text class="card-info" wx:if="{{item.reason}}">事由：{{item.reason}}</text>
+        </view>
+        <view class="card-actions">
+          <button class="btn-reject" size="mini" data-id="{{item.id}}" data-type="{{subTab === 0 ? 'lab' : subTab === 1 ? 'teach' : subTab === 2 ? 'consumable' : 'equip'}}" bindtap="reject">驳回</button>
+          <button class="btn-approve" size="mini" data-id="{{item.id}}" data-type="{{subTab === 0 ? 'lab' : subTab === 1 ? 'teach' : subTab === 2 ? 'consumable' : 'equip'}}" bindtap="approve">通过</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="tab-bar">
+    <view class="tab-item" data-tab="0" bindtap="switchTab">
+      <text class="tab-icon">🏠</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab-item active" data-tab="1" bindtap="switchTab">
+      <text class="tab-icon">✅</text>
+      <text class="tab-text">审批中心</text>
+    </view>
+    <view class="tab-item" data-tab="2" bindtap="switchTab">
+      <text class="tab-icon">📊</text>
+      <text class="tab-text">数据统计</text>
+    </view>
+    <view class="tab-item" data-tab="3" bindtap="switchTab">
+      <text class="tab-icon">👤</text>
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

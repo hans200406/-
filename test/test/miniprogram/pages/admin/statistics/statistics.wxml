@@ -1,0 +1,31 @@
+<view class="container">
+  <scroll-view class="sub-tabs" scroll-x>
+    <view wx:for="{{subTabs}}" wx:key="*this" class="sub-tab {{subTab === index ? 'active' : ''}}" data-idx="{{index}}" bindtap="switchSubTab">{{item}}</view>
+  </scroll-view>
+
+  <view class="stats-wrap">
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+    <view wx:elif="{{stats.length === 0}}" class="empty">暂无统计数据</view>
+    <view wx:else class="stats-grid">
+      <view wx:for="{{stats}}" wx:key="*this" class="stat-card">
+        <text class="stat-value">{{item.count || item.total || item.value || '-'}}</text>
+        <text class="stat-label">{{item.name || item.category || item.label || '--'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item" data-tab="0" bindtap="switchTab">
+      <text class="tab-icon">🏠</text><text class="tab-text">首页</text>
+    </view>
+    <view class="tab-item" data-tab="1" bindtap="switchTab">
+      <text class="tab-icon">✅</text><text class="tab-text">审批中心</text>
+    </view>
+    <view class="tab-item active" data-tab="2" bindtap="switchTab">
+      <text class="tab-icon">📊</text><text class="tab-text">数据统计</text>
+    </view>
+    <view class="tab-item" data-tab="3" bindtap="switchTab">
+      <text class="tab-icon">👤</text><text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

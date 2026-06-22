@@ -1,0 +1,117 @@
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 16rpx 24rpx;
+  background: #fff;
+}
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f5f6fa;
+  border-radius: 36rpx;
+  padding: 12rpx 24rpx;
+}
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 加载/空状态 */
+.loading, .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 0;
+}
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 16rpx;
+}
+.loading text, .empty text:last-child {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 课程列表 */
+.course-list {
+  padding: 16rpx 24rpx;
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+/* 左侧图标 */
+.course-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+.icon-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: rgba(255,255,255,0.9);
+}
+
+/* 中间信息 */
+.course-info {
+  flex: 1;
+  min-width: 0;
+}
+.info-top {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 6rpx;
+}
+.course-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tag {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+.tag.pinned {
+  color: #999;
+  background: #f0f0f0;
+  border: 1rpx solid #e0e0e0;
+}
+.course-teacher {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 右侧箭头 */
+.arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}

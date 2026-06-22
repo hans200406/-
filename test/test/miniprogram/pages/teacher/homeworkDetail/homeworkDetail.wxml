@@ -1,0 +1,73 @@
+<view class="container">
+  <!-- 信息卡 -->
+  <view class="info-card">
+    <view class="info-header">
+      <text class="info-title">{{detail.title || (type === 'homework' ? '作业' : '考试')}}</text>
+      <text class="i-type-tag">{{type === 'homework' ? '作业' : '考试'}}</text>
+    </view>
+    <text class="info-content">{{detail.content || ''}}</text>
+
+    <!-- 作业特有 -->
+    <block wx:if="{{type === 'homework'}}">
+      <view class="info-row"><text class="il">截止日期</text><text class="iv">{{detail.deadline || '未设置'}}</text></view>
+      <view class="info-row"><text class="il">允许补交</text><text class="iv">{{detail.allow_late_submission ? '是' : '否'}}</text></view>
+    </block>
+
+    <!-- 考试特有 -->
+    <block wx:if="{{type === 'exam'}}">
+      <view class="info-row"><text class="il">考试日期</text><text class="iv">{{detail.exam_date || '未设置'}}</text></view>
+      <view class="info-row"><text class="il">时长</text><text class="iv">{{detail.duration ? detail.duration + '分钟' : '未设置'}}</text></view>
+    </block>
+
+    <text class="info-time">发布时间：{{detail.created_at || '-'}}</text>
+  </view>
+
+  <!-- 作业：提交统计 + 学生提交列表 -->
+  <block wx:if="{{type === 'homework'}}">
+    <view class="stats-bar">
+      <text>共 {{students.length}} 人</text>
+      <text class="stat-num done">已提交 {{stat.submitted || 0}}</text>
+      <text class="stat-num none">未提交 {{stat.unsubmitted || 0}}</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="empty-wrap"><text class="empty-text">加载中...</text></view>
+    <view wx:elif="{{submissions.length === 0}}" class="empty-wrap"><text class="empty-text">暂无提交记录</text></view>
+    <view wx:else class="submission-list">
+      <view wx:for="{{submissions}}" wx:key="id" class="sub-row">
+        <view class="s-avatar" style="background: {{item._color}}">{{item._avatar}}</view>
+        <view class="s-info">
+          <text class="s-name">{{item.student_name || item.name || '-'}}</text>
+          <text class="s-no">{{item.student_no || item.no || '-'}}</text>
+        </view>
+        <view class="s-status-wrap">
+          <text class="status-tag tag-{{item.status || 'none'}}">{{statusText[item.status] || '未提交'}}</text>
+          <text class="s-time">{{item.submitted_at || ''}}</text>
+        </view>
+        <view wx:if="{{item.status === 'submitted'}}" class="s-action">
+          <input type="digit" placeholder="分" value="{{item._grade}}" data-index="{{index}}" bindinput="onGradeInput" class="grade-in"/>
+          <view class="op-btn-sm save" catchtap="saveGrade" data-index="{{index}}">评分</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 考试：学生名单 -->
+  <block wx:if="{{type === 'exam'}}">
+    <view class="stats-bar">
+      <text>选课学生 {{students.length}} 人</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="empty-wrap"><text class="empty-text">加载中...</text></view>
+    <view wx:elif="{{students.length === 0}}" class="empty-wrap"><text class="empty-text">暂无学生数据</text></view>
+    <view wx:else class="student-list">
+      <view wx:for="{{students}}" wx:key="student_id" class="student-row">
+        <view class="s-avatar" style="background: {{item._color}}">{{item._avatar}}</view>
+        <view class="s-info">
+          <text class="s-name">{{item.name || '-'}}</text>
+          <text class="s-no">{{item.no || '-'}}</text>
+        </view>
+        <text class="s-tag exam-tag">待参加</text>
+      </view>
+    </view>
+  </block>
+</view>

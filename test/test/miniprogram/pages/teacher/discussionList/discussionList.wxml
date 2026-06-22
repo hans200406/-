@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 可拖拽发布按钮 -->
+  <drag-btn page-key="discussionList" bindtap="goToPublish" />
+
+  <!-- 列表 -->
+  <view wx:if="{{loading}}" class="empty-wrap"><text class="empty-text">加载中...</text></view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty-wrap">
+    <text class="empty-icon">💬</text>
+    <text class="empty-text">暂无讨论</text>
+    <text class="empty-hint">点击右上角 + 发起讨论</text>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{list}}" wx:key="id" class="item" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="i-left"><view class="i-icon green">💬</view></view>
+      <view class="i-middle">
+        <view class="i-title-row">
+          <text class="i-title">{{item.title || '讨论'}}</text>
+          <text class="i-status {{item.status === 'closed' ? 'tag-ended' : 'tag-active'}}">{{item.status === 'closed' ? '已关闭' : '进行中'}}</text>
+        </view>
+        <text class="i-content">{{item.content || ''}}</text>
+        <text class="i-time">{{item.created_at || '-'}}</text>
+      </view>
+      <view class="i-right">
+        <block wx:if="{{item.status !== 'closed'}}">
+          <text class="op-btn end" catchtap="closeDiscussion" data-id="{{item.id}}">关闭</text>
+        </block>
+        <text class="op-btn del" catchtap="deleteDiscussion" data-id="{{item.id}}">删除</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

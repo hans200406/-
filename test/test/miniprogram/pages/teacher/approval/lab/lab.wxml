@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      class="tab-item {{currentTab === item.key ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="{{item.key}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty">
+    <text>暂无数据</text>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{list}}" class="item-card">
+      <view class="item-header">
+        <text class="applicant">{{item.applicantName || '未知'}}</text>
+        <text class="status {{item.status}}">{{getStatusText(item.status)}}</text>
+      </view>
+      <view class="item-body">
+        <view class="info-row">
+          <text class="label">实验室：</text>
+          <text class="value">{{item.roomName || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">预约时间：</text>
+          <text class="value">{{item.reservationDate}} {{item.startTime}}-{{item.endTime}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">用途：</text>
+          <text class="value">{{item.purpose || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话：</text>
+          <text class="value">{{item.applicantPhone || '-'}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.status === 'pending'}}" class="item-footer">
+        <view class="btn reject" bindtap="reject" data-item="{{item}}">驳回</view>
+        <view class="btn approve" bindtap="approve" data-item="{{item}}">通过</view>
+      </view>
+    </view>
+  </view>
+</view>

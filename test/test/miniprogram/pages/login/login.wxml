@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="logo">
+    <text class="logo-text">🏫</text>
+    <text class="title">实验室管理系统</text>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <view class="input-wrapper">
+        <text class="icon">📚</text>
+        <input 
+          name="no" 
+          placeholder="请输入学号/工号" 
+          type="number" 
+          value="{{no}}"
+          bindinput="onNoInput"
+        />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="input-wrapper">
+        <text class="icon">🔑</text>
+        <input 
+          name="password" 
+          placeholder="请输入密码" 
+          password 
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+    </view>
+
+    <button class="login-btn" bindtap="handleLogin" loading="{{loading}}">
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+  </view>
+</view>

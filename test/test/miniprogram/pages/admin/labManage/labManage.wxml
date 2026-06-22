@@ -1,0 +1,85 @@
+<view class="container">
+  <view class="toolbar">
+    <text class="title">实验室管理</text>
+    <button class="add-btn" bindtap="onAdd" size="mini">+ 新增</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:if="{{!loading && rooms.length === 0}}" class="empty">暂无数据</view>
+
+  <view class="list">
+    <view class="card" wx:for="{{rooms}}" wx:key="id">
+      <view class="card-header">
+        <text class="card-title">{{item.roomName}}</text>
+        <view class="status-tag {{item.status === 1 ? 'tag-active' : 'tag-inactive'}}" bindtap="onToggleStatus" data-id="{{item.id}}">
+          {{item.status === 1 ? '启用' : '禁用'}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <text class="label">编号：</text>
+          <text>{{item.roomNumber || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">楼宇：</text>
+          <text>{{item.buildingName || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">楼层：</text>
+          <text>{{item.floor || '-'}}层</text>
+        </view>
+        <view class="info-row">
+          <text class="label">容量：</text>
+          <text>{{item.capacity || '-'}}人</text>
+        </view>
+        <view class="info-row">
+          <text class="label">状态：</text>
+          <text>{{item.available === 1 ? '可用' : (item.available === 2 ? '使用中' : '不可用')}}</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <button class="action-btn edit-btn" size="mini" bindtap="onEdit" data-item="{{item}}">编辑</button>
+        <button class="action-btn del-btn" size="mini" bindtap="onDelete" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 新增/编辑弹窗 -->
+<view wx:if="{{showModal}}" class="modal" catchtap="closeModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-header">
+      <text>{{editMode ? '编辑实验室' : '新增实验室'}}</text>
+      <text class="close-btn" bindtap="closeModal">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="label">名称 *</text>
+        <input placeholder="请输入实验室名称" value="{{formData.roomName}}" data-field="roomName" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">编号</text>
+        <input placeholder="请输入编号" value="{{formData.roomNumber}}" data-field="roomNumber" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">楼宇</text>
+        <picker mode="selector" range="{{buildings}}" range-key="buildingName" bindchange="onBuildingChange">
+          <view class="picker-value">{{formData.buildingName || '请选择楼宇'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">楼层</text>
+        <input placeholder="请输入楼层" value="{{formData.floor}}" data-field="floor" bindinput="onFormField"/>
+      </view>
+      <view class="form-item">
+        <text class="label">容量</text>
+        <input placeholder="请输入容量" value="{{formData.capacity}}" data-field="capacity" bindinput="onFormField"/>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeModal">取消</button>
+      <button class="save-btn" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

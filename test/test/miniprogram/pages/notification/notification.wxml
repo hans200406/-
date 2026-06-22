@@ -1,0 +1,15 @@
+<view class="container">
+  <view wx:if="{{notifications.length > 0}}" class="notification-list">
+    <view wx:for="{{notifications}}" class="notification-item">
+      <view class="notification-header">
+        <text class="notification-title">{{item.title}}</text>
+        <text class="notification-time">{{formatDate(item.createTime)}}</text>
+      </view>
+      <text class="notification-content">{{item.content}}</text>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text>暂无通知</text>
+  </view>
+</view>

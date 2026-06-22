@@ -1,0 +1,69 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/experiment/experiment",
+    "pages/reservation/reservation",
+    "pages/profile/profile",
+    "pages/teacher/index/index",
+    "pages/teacher/approval/lab/lab",
+    "pages/teacher/approval/equipment/equipment",
+    "pages/teacher/checkin/checkin",
+    "pages/teacher/course/course",
+    "pages/teacher/task/task",
+    "pages/teacher/grade/grade",
+    "pages/studentCourseDetail/studentCourseDetail",
+    "pages/teacher/profile/profile",
+    "pages/teacher/courses/courses",
+    "pages/teacher/courseDetail/courseDetail",
+    "pages/teacher/publishCheckin/publishCheckin",
+    "pages/teacher/publishDiscussion/publishDiscussion",
+    "pages/teacher/publishHomework/publishHomework",
+    "pages/teacher/checkinList/checkinList",
+    "pages/teacher/checkinDetail/checkinDetail",
+    "pages/teacher/discussionList/discussionList",
+    "pages/teacher/discussionDetail/discussionDetail",
+    "pages/teacher/homeworkList/homeworkList",
+    "pages/teacher/homeworkDetail/homeworkDetail",
+    "pages/student/checkin/checkin",
+    "pages/student/myGrades/myGrades",
+    "pages/admin/home/home",
+    "pages/admin/approval/approval",
+    "pages/admin/statistics/statistics",
+    "pages/admin/my/my",
+    "pages/admin/labManage/labManage",
+    "pages/admin/equipmentManage/equipmentManage",
+    "pages/admin/consumableManage/consumableManage"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "实验室管理系统",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/experiment/experiment",
+        "text": "课程"
+      },
+      {
+        "pagePath": "pages/reservation/reservation",
+        "text": "预约"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

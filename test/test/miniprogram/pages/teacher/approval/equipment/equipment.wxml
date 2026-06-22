@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      class="tab-item {{currentTab === item.key ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="{{item.key}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty">
+    <text>暂无数据</text>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{list}}" class="item-card">
+      <view class="item-header">
+        <text class="applicant">{{item.applicantName || '未知'}}</text>
+        <text class="status {{item.status}}">{{getStatusText(item.status)}}</text>
+      </view>
+      <view class="item-body">
+        <view class="info-row">
+          <text class="label">申请单号：</text>
+          <text class="value">{{item.applicationNo || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">借用设备：</text>
+          <text class="value">{{getEquipmentNames(item)}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">借用用途：</text>
+          <text class="value">{{item.purpose || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">使用地点：</text>
+          <text class="value">{{item.useLocation || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">预计归还：</text>
+          <text class="value">{{item.expectedReturnTime || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话：</text>
+          <text class="value">{{item.applicantPhone || '-'}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.status === 'pending'}}" class="item-footer">
+        <view class="btn reject" bindtap="reject" data-item="{{item}}">驳回</view>
+        <view class="btn approve" bindtap="approve" data-item="{{item}}">通过</view>
+      </view>
+    </view>
+  </view>
+</view>

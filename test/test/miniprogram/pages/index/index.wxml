@@ -1,0 +1,86 @@
+<view class="container">
+  <view class="header">
+    <view class="user-card">
+      <view class="avatar">👤</view>
+      <view class="user-info">
+        <text class="username">{{userInfo.name}}</text>
+        <text class="user-no">学号：{{userInfo.no}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-menu">
+    <view class="menu-item" bindtap="goToExperiment">
+      <view class="menu-icon">📚</view>
+      <text>我的课程</text>
+    </view>
+    <view class="menu-item" bindtap="goToReservation">
+      <view class="menu-icon">🏢</view>
+      <text>实验室预约</text>
+    </view>
+    <view class="menu-item" bindtap="goToEquipment">
+      <view class="menu-icon">🔧</view>
+      <text>设备借用</text>
+    </view>
+    <view class="menu-item" bindtap="goToNotification">
+      <view class="menu-icon">🔔</view>
+      <text>通知公告</text>
+    </view>
+  </view>
+
+  <!-- 设备借用状态卡片 -->
+  <view class="section">
+    <view class="section-title">设备借用</view>
+    
+    <!-- 待领取设备 -->
+    <view wx:if="{{pendingPickupCount > 0}}" class="borrow-card pending-pickup" bindtap="goToEquipment">
+      <view class="card-header">
+        <text class="card-title">待领取</text>
+        <view class="card-badge">{{pendingPickupCount}}</view>
+      </view>
+      <view class="card-content">
+        <view class="card-icon">📦</view>
+        <view class="card-info">
+          <text class="card-desc">您有 {{pendingPickupCount}} 件设备待领取</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已借用设备列表 -->
+    <view wx:if="{{borrowRecords.length > 0}}" class="borrow-list">
+      <view wx:for="{{borrowRecords}}" class="borrow-item" bindtap="goToEquipment">
+        <view class="borrow-icon">{{item.isOverdue ? '⚠️' : '📱'}}</view>
+        <view class="borrow-info">
+          <text class="borrow-name">{{item.equipmentNames}}</text>
+          <view class="borrow-meta">
+            <text class="borrow-status {{item.status}}">{{getBorrowStatusText(item.status)}}</text>
+            <text wx:if="{{item.isOverdue}}" class="overdue-tag">已逾期</text>
+          </view>
+          <text class="borrow-deadline">{{item.isOverdue ? '已逾期 ' + item.overdueDays + ' 天' : '截止：' + item.expectedReturnTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{pendingPickupCount === 0 && borrowRecords.length === 0}}" class="empty">
+      <text>暂无设备借用记录</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的预约</view>
+    <view wx:if="{{reservations.length > 0}}" class="reservation-list">
+      <view wx:for="{{reservations}}" class="reservation-item">
+        <view class="reservation-info">
+          <text class="reservation-name">{{item.projectName}}</text>
+          <text class="reservation-room">{{item.roomName}}</text>
+        </view>
+        <view class="reservation-status {{item.status}}">
+          {{getStatusText(item.status)}}
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">
+      <text>暂无预约记录</text>
+    </view>
+  </view>
+</view>

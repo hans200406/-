@@ -1,0 +1,41 @@
+<view class="container">
+  <!-- 通知公告列表 -->
+  <view class="section">
+    <view class="section-title">通知公告</view>
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+    <view wx:elif="{{notifications.length === 0}}" class="empty">暂无通知</view>
+    <view wx:else class="notice-list">
+      <view wx:for="{{notifications}}" wx:key="id" class="notice-card {{item.readStatus === 0 ? 'unread' : ''}}">
+        <view class="notice-header">
+          <text class="notice-title">{{item.title || '系统通知'}}</text>
+          <text wx:if="{{item.readStatus === 0}}" class="badge">未读</text>
+        </view>
+        <text class="notice-content">{{item.content || ''}}</text>
+        <view class="notice-footer">
+          <text class="notice-time">{{item.createdAt || ''}}</text>
+          <text wx:if="{{item.readStatus === 0}}" class="read-btn" data-id="{{item.id}}" bindtap="markAsRead">标为已读</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="tab-bar">
+    <view class="tab-item active" data-tab="0" bindtap="switchTab">
+      <text class="tab-icon">🏠</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab-item" data-tab="1" bindtap="switchTab">
+      <text class="tab-icon">✅</text>
+      <text class="tab-text">审批中心</text>
+    </view>
+    <view class="tab-item" data-tab="2" bindtap="switchTab">
+      <text class="tab-icon">📊</text>
+      <text class="tab-text">数据统计</text>
+    </view>
+    <view class="tab-item" data-tab="3" bindtap="switchTab">
+      <text class="tab-icon">👤</text>
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

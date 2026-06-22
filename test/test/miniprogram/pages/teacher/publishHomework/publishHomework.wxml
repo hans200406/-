@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 类型切换 -->
+  <view class="type-tabs">
+    <view class="type-tab {{type === 'homework' ? 'active' : ''}}" bindtap="switchType" data-type="homework">作业</view>
+    <view class="type-tab {{type === 'exam' ? 'active' : ''}}" bindtap="switchType" data-type="exam">考试</view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">标题 *</text>
+      <input placeholder="请输入{{type === 'homework' ? '作业' : '考试'}}标题" value="{{title}}" bindinput="onTitleInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">内容</text>
+      <textarea placeholder="请输入描述内容" value="{{content}}" bindinput="onContentInput" auto-height/>
+    </view>
+
+    <!-- 作业特有字段 -->
+    <block wx:if="{{type === 'homework'}}">
+      <view class="form-item">
+        <text class="label">截止日期</text>
+        <picker mode="date" value="{{deadline}}" bindchange="onDeadlineChange">
+          <view class="picker-value">{{deadline || '选择截止日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <view class="switch-row">
+          <text class="label">允许补交</text>
+          <switch checked="{{allowLateSubmission}}" bindchange="onLateChange" color="#4A90E2"/>
+        </view>
+      </view>
+    </block>
+
+    <!-- 考试特有字段 -->
+    <block wx:if="{{type === 'exam'}}">
+      <view class="form-item">
+        <text class="label">考试日期</text>
+        <picker mode="date" value="{{examDate}}" bindchange="onExamDateChange">
+          <view class="picker-value">{{examDate || '选择考试日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">时长（分钟）</text>
+        <input type="digit" placeholder="如：120" value="{{duration}}" bindinput="onDurationInput"/>
+      </view>
+    </block>
+  </view>
+
+  <view class="publish-btn {{publishing ? 'disabled' : ''}}" bindtap="publish">
+    {{publishing ? '发布中...' : (type === 'homework' ? '发布作业' : '发布考试')}}
+  </view>
+</view>

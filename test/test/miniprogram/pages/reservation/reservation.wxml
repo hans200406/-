@@ -1,0 +1,409 @@
+<view class="container">
+  <!-- 服务类型选择卡片（初始状态显示） -->
+  <view wx:if="{{!currentService}}" class="service-cards">
+    <view class="service-card" bindtap="navigateToLabReservation">
+      <view class="service-icon lab-icon">🔬</view>
+      <view class="service-info">
+        <text class="service-title">实验室预约</text>
+        <text class="service-desc">预约教室/实验室场地</text>
+      </view>
+      <text class="service-arrow">›</text>
+    </view>
+    <view class="service-card" bindtap="navigateToEquipmentBorrow">
+      <view class="service-icon equip-icon">🔧</view>
+      <view class="service-info">
+        <text class="service-title">设备借用</text>
+        <text class="service-desc">借用实验设备仪器</text>
+      </view>
+      <text class="service-arrow">›</text>
+    </view>
+    <view class="service-card" bindtap="navigateToConsumableApply">
+      <view class="service-icon consum-icon">📦</view>
+      <view class="service-info">
+        <text class="service-title">耗材申请</text>
+        <text class="service-desc">申请实验耗材用品</text>
+      </view>
+      <text class="service-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 返回顶部栏（选择服务后显示） -->
+  <view wx:if="{{currentService}}" class="header-bar">
+    <view class="back-btn" bindtap="goBackToServices">
+      <text class="back-icon">‹</text>
+      <text>返回</text>
+    </view>
+    <text class="header-title">{{currentService === 'lab' ? '实验室预约' : (currentService === 'equipment' ? '设备借用' : '耗材申请')}}</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 当前选中服务的内容 -->
+  <view wx:if="{{currentService === 'lab'}}">
+    <view class="tabs">
+      <view
+        class="tab-item {{activeTab === 'rooms' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="rooms"
+      >
+        可预约实验室
+      </view>
+      <view
+        class="tab-item {{activeTab === 'my' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="my"
+      >
+        我的预约
+      </view>
+    </view>
+
+  <!-- 筛选器 -->
+  <view wx:if="{{activeTab === 'rooms'}}" class="filter-area">
+    <view class="filter-item">
+      <text class="filter-label">学期</text>
+      <picker mode="selector" range="{{semesterList}}" range-key="semesterName" value="{{selectedSemesterIndex}}" bindchange="onSemesterChange">
+        <view class="picker-value">{{selectedSemester ? selectedSemester.semesterName : '请选择学期'}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <text class="filter-label">教学周</text>
+      <picker mode="selector" range="{{weekList}}" value="{{selectedWeekIndex}}" bindchange="onWeekChange">
+        <view class="picker-value">{{selectedWeek ? '第' + selectedWeek + '周' : '请选择教学周'}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <text class="filter-label">星期</text>
+      <picker mode="selector" range="{{weekdayList}}" range-key="name" value="{{selectedWeekdayIndex}}" bindchange="onWeekdayChange">
+        <view class="picker-value">{{selectedWeekday ? selectedWeekday.name : '请选择星期'}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <text class="filter-label">节次</text>
+      <picker mode="selector" range="{{sectionList}}" range-key="name" value="{{selectedSectionIndex}}" bindchange="onSectionChange">
+        <view class="picker-value">{{selectedSection ? selectedSection.name : '请选择节次'}}</view>
+      </picker>
+    </view>
+    <button class="query-btn" bindtap="queryRooms">查询可预约实验室</button>
+  </view>
+
+  <view wx:if="{{activeTab === 'rooms'}}" class="room-list">
+    <view wx:for="{{rooms}}" class="room-item" bindtap="showRoomDetail" data-item="{{item}}">
+      <view class="room-header">
+        <view class="room-info">
+          <text class="room-name">{{item.roomName}}</text>
+          <text class="room-code">编号: {{item.roomCode || item.roomNumber}}</text>
+          <text class="room-building">{{item.buildingName}}</text>
+        </view>
+        <view class="room-status available">可预约</view>
+      </view>
+      <view class="room-details">
+        <text class="detail-item">📍 {{item.location}}</text>
+        <text class="detail-item">👥 可容纳 {{item.seatCount}} 人</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'my'}}" class="my-reservations">
+    <view wx:for="{{myReservations}}" class="reservation-item">
+      <view class="reservation-header">
+        <view class="header-left">
+          <text class="reservation-project">{{item.projectName}}</text>
+          <view wx:if="{{item.projectCategory}}" class="category-tag">{{item.projectCategory}}</view>
+        </view>
+        <view class="reservation-status {{item.status}}">
+          <text class="status-icon">{{getStatusIcon(item.status)}}</text>
+          <text class="status-text">{{getStatusText(item.status)}}</text>
+        </view>
+      </view>
+      <view class="reservation-info">
+        <view class="info-row">
+          <text class="info-icon">📍</text>
+          <text class="info-text">{{item.buildingName || item.roomName}}{{item.roomNumber ? ' ' + item.roomNumber : ''}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-icon">📅</text>
+          <text class="info-text">第{{item.week}}周 · {{getWeekdayText(item.weekday)}} · {{item.sectionName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-icon">⏱️</text>
+          <text class="info-text">预计时长：{{item.estimatedDuration}}小时</text>
+        </view>
+        <view class="info-row">
+          <text class="info-icon">👥</text>
+          <text class="info-text">{{item.participantCount || '待定'}}人参与</text>
+        </view>
+        <view class="info-row">
+          <text class="info-icon">📅</text>
+          <text class="info-text">{{item.semesterName || '未选择学期'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-icon">📝</text>
+          <text class="info-text">申请时间：{{formatDate(item.applyDate)}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.status === 'pending'}}" class="reservation-actions">
+        <button class="cancel-btn" bindtap="cancelReservation" data-id="{{item.id}}">取消预约</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{(activeTab === 'rooms' && rooms.length === 0) || (activeTab === 'my' && myReservations.length === 0)}}" class="empty">
+    <text>{{activeTab === 'rooms' ? '暂无可预约实验室' : '暂无预约记录'}}</text>
+  </view>
+  </view>
+
+  <!-- 设备借用模块 -->
+  <view wx:if="{{currentService === 'equipment'}}">
+    <view class="service-header">
+      <text class="service-title">设备借用申请</text>
+    </view>
+    
+    <!-- 设备搜索 -->
+    <view class="search-area">
+      <input class="search-input" placeholder="搜索设备名称、型号" value="{{equipmentSearch}}" bindinput="onEquipmentSearch" />
+      <button class="search-btn" bindtap="searchEquipment">搜索</button>
+    </view>
+
+    <!-- 设备列表 -->
+    <view class="equipment-list">
+      <view wx:for="{{equipmentList}}" class="equipment-item" bindtap="selectEquipment" data-item="{{item}}">
+        <view class="equipment-icon">{{item.isImportant == 1 ? '⭐' : '🔧'}}</view>
+        <view class="equipment-info">
+          <view class="equipment-name-row">
+            <text class="equipment-name">{{item.name}}</text>
+            <text wx:if="{{item.isImportant == 1}}" class="important-tag">重要设备</text>
+          </view>
+          <text class="equipment-model">{{item.model}}</text>
+          <text class="equipment-stock">库存：{{item.quantity || 0}}台</text>
+        </view>
+        <view class="equipment-action">
+          <text class="add-btn" bindtap="addEquipmentItem" data-id="{{item.id}}">+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已选设备 -->
+    <view wx:if="{{selectedEquipment.length > 0}}" class="selected-equipment">
+      <view class="selected-header">
+        <text>已选设备 ({{selectedEquipment.length}})</text>
+        <text class="clear-btn" bindtap="clearSelectedEquipment">清空</text>
+      </view>
+      <view wx:for="{{selectedEquipment}}" class="selected-item">
+        <view class="selected-info">
+          <text class="selected-name">{{item.equipmentName}}</text>
+          <text class="selected-model">{{item.equipmentModel}}</text>
+        </view>
+        <view class="selected-control">
+          <text class="qty-btn" bindtap="decreaseQty" data-index="{{index}}">-</text>
+          <text class="qty">{{item.quantity}}</text>
+          <text class="qty-btn" bindtap="increaseQty" data-index="{{index}}">+</text>
+          <text class="remove-btn" bindtap="removeEquipment" data-index="{{index}}">×</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 借用表单 -->
+    <view class="borrow-form">
+      <view class="form-item">
+        <text class="label">借用用途 <text class="required">*</text></text>
+        <textarea placeholder="请详细说明借用设备的用途" value="{{borrowForm.purpose}}" bindinput="onPurposeInput" maxlength="500" />
+      </view>
+      <view class="form-item">
+        <text class="label">使用地点 <text class="required">*</text></text>
+        <input placeholder="请输入设备使用地点" value="{{borrowForm.useLocation}}" bindinput="onUseLocationInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">预计归还时间 <text class="required">*</text></text>
+        <picker mode="date" bindchange="onReturnDateChange">
+          <view class="picker-value {{!borrowForm.expectedReturnTime ? 'picker-placeholder' : ''}}">{{borrowForm.expectedReturnTime || '请选择归还日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">借用时长</text>
+        <view class="duration-display">
+          <text class="duration-text">{{borrowDuration || '请选择归还日期后自动计算'}}</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="label">备注说明</text>
+        <textarea placeholder="其他需要说明的事项（选填）" value="{{borrowForm.remark}}" bindinput="onRemarkInput" maxlength="200" />
+      </view>
+      <view class="form-item">
+        <text class="label">导师审批</text>
+        <view class="switch-wrapper">
+          <switch 
+            checked="{{borrowForm.requiresAdvisor}}" 
+            bindchange="onAdvisorSwitchChange" 
+            color="{{hasImportantEquipment ? '#ccc' : '#667eea'}}"
+            disabled="{{hasImportantEquipment}}"
+          />
+          <text class="switch-label {{hasImportantEquipment ? 'switch-disabled' : ''}}">
+            {{hasImportantEquipment ? '重要设备需导师审批（不可取消）' : (borrowForm.requiresAdvisor ? '需要导师审批' : '不需要导师审批')}}
+          </text>
+        </view>
+      </view>
+      <view wx:if="{{borrowForm.requiresAdvisor}}" class="form-item">
+        <text class="label">导师姓名</text>
+        <input placeholder="请输入导师姓名" value="{{borrowForm.advisorName}}" bindinput="onAdvisorNameInput" />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view wx:if="{{selectedEquipment.length > 0}}" class="submit-area">
+      <button class="submit-btn" bindtap="submitEquipmentBorrow">提交借用申请</button>
+    </view>
+
+    <view wx:if="{{equipmentList.length === 0}}" class="empty">
+      <text>暂无可用设备</text>
+    </view>
+  </view>
+
+  <!-- 耗材申请模块 -->
+  <view wx:if="{{currentService === 'consumable'}}">
+    <view class="service-header">
+      <text class="service-title">耗材申请</text>
+    </view>
+
+    <!-- 耗材搜索 -->
+    <view class="search-area">
+      <input class="search-input" placeholder="搜索耗材名称" value="{{consumableSearch}}" bindinput="onConsumableSearch" />
+      <button class="search-btn" bindtap="searchConsumable">搜索</button>
+    </view>
+
+    <!-- 耗材列表 -->
+    <view class="consumable-list">
+      <view wx:for="{{consumableList}}" class="consumable-item" bindtap="selectConsumable" data-item="{{item}}">
+        <view class="consumable-icon">📦</view>
+        <view class="consumable-info">
+          <text class="consumable-name">{{item.name}}</text>
+          <text class="consumable-spec">{{item.specification}}</text>
+          <text class="consumable-stock">库存：{{item.currentStock || 0}} {{item.unit || '件'}}</text>
+        </view>
+        <view class="consumable-action">
+          <text class="add-btn" bindtap="addConsumableItem" data-id="{{item.id}}">+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已选耗材 -->
+    <view wx:if="{{selectedConsumables.length > 0}}" class="selected-consumables">
+      <view class="selected-header">
+        <text>已选耗材 ({{selectedConsumables.length}})</text>
+        <text class="clear-btn" bindtap="clearSelectedConsumables">清空</text>
+      </view>
+      <view wx:for="{{selectedConsumables}}" class="selected-item">
+        <view class="selected-info">
+          <text class="selected-name">{{item.name}}</text>
+          <text class="selected-spec">{{item.specification}}</text>
+        </view>
+        <view class="selected-control">
+          <text class="qty-btn" bindtap="decreaseConsumableQty" data-index="{{index}}">-</text>
+          <text class="qty">{{item.quantity}}</text>
+          <text class="qty-btn" bindtap="increaseConsumableQty" data-index="{{index}}">+</text>
+          <text class="remove-btn" bindtap="removeConsumable" data-index="{{index}}">×</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 申请表单 -->
+    <view class="consumable-form">
+      <view class="form-item">
+        <text class="label">申请用途 *</text>
+        <textarea placeholder="请说明耗材使用用途" value="{{consumableForm.purpose}}" bindinput="onConsumablePurposeInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">使用地点 *</text>
+        <input placeholder="请输入使用地点" value="{{consumableForm.useLocation}}" bindinput="onConsumableLocationInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">部门 *</text>
+        <input placeholder="请输入部门" value="{{consumableForm.department}}" bindinput="onConsumableDepartmentInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">指导老师</text>
+        <input placeholder="请输入指导老师姓名" value="{{consumableForm.advisorName}}" bindinput="onConsumableAdvisorInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">备注说明</text>
+        <textarea placeholder="其他需要说明的事项（选填）" value="{{consumableForm.remark}}" bindinput="onConsumableRemarkInput" />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view wx:if="{{selectedConsumables.length > 0}}" class="submit-area">
+      <button class="submit-btn" bindtap="submitConsumableApply">提交耗材申请</button>
+    </view>
+
+    <view wx:if="{{consumableList.length === 0}}" class="empty">
+      <text>暂无可用耗材</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{showModal}}" class="modal" bindtap="closeModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text>预约实验室</text>
+      <text class="close-btn" bindtap="closeModal">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="label">项目名称 *</text>
+        <input placeholder="请输入项目名称" value="{{formData.projectName}}" bindinput="onProjectNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">项目类别</text>
+        <picker mode="selector" range="{{categoryList}}" value="{{selectedCategoryIndex}}" bindchange="onCategoryChange">
+          <view class="picker-value">{{formData.projectCategory || '请选择项目类别'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">项目负责人</text>
+        <input placeholder="请输入项目负责人姓名" value="{{formData.projectManager}}" bindinput="onProjectManagerInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">负责人电话</text>
+        <input type="number" placeholder="请输入负责人联系电话" value="{{formData.managerPhone}}" bindinput="onManagerPhoneInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">参与年级</text>
+        <input placeholder="如：2024级" value="{{formData.participantGrade}}" bindinput="onParticipantGradeInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">参与班级</text>
+        <input placeholder="如：计算机科学1班" value="{{formData.participantClass}}" bindinput="onParticipantClassInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">参与人数</text>
+        <input type="number" placeholder="请输入参与人数" value="{{formData.participantCount}}" bindinput="onParticipantCountInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">学期</text>
+        <view class="picker-value">{{selectedSemester ? selectedSemester.semesterName : ''}}</view>
+      </view>
+      <view class="form-item">
+        <text class="label">教学周</text>
+        <view class="picker-value">{{selectedWeek ? '第' + selectedWeek + '周' : ''}}</view>
+      </view>
+      <view class="form-item">
+        <text class="label">星期</text>
+        <view class="picker-value">{{selectedWeekday ? selectedWeekday.name : ''}}</view>
+      </view>
+      <view class="form-item">
+        <text class="label">节次</text>
+        <view class="picker-value">{{selectedSection ? selectedSection.name : ''}}</view>
+      </view>
+      <view class="form-item">
+        <text class="label">预计时长（小时）*</text>
+        <input type="number" placeholder="请输入时长" value="{{formData.duration}}" bindinput="onDurationInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">备注</text>
+        <textarea placeholder="请输入备注信息" value="{{formData.remark}}" bindinput="onRemarkInput" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeModal">取消</button>
+      <button class="submit-btn" bindtap="submitReservation">提交预约</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,91 @@
+<view class="container">
+  <!-- 顶部信息卡 -->
+  <view class="info-card">
+    <view class="info-header">
+      <text class="info-title">{{detail.title || '签到'}}</text>
+      <text class="info-status {{detail.is_ended ? 'status-ended' : 'status-active'}}">{{detail.is_ended ? '已结束' : '进行中'}}</text>
+    </view>
+    <view class="info-meta">
+      <text class="meta-item">类型：{{typeMap[detail.checkin_type] || detail.checkin_type || '-'}}</text>
+      <text class="meta-item">时间：{{detail.created_at || '-'}}</text>
+    </view>
+
+    <!-- 签到码显示 -->
+    <view wx:if="{{detail.checkin_type === 'code' && detail.checkin_code}}" class="code-display">
+      <text class="code-label">签到码</text>
+      <text class="code-value">{{detail.checkin_code}}</text>
+    </view>
+
+    <!-- 二维码显示 -->
+    <view wx:if="{{detail.checkin_type === 'qrcode'}}" class="qrcode-display">
+      <text class="code-label">签到二维码</text>
+      <image class="qrcode-img" src="http://localhost:8090/courseActivity/checkin/qrcode?checkinId={{detail.id}}" mode="widthFix" />
+    </view>
+
+    <!-- 手势图案显示 -->
+    <view wx:if="{{detail.checkin_type === 'gesture' && detail.gesture_pattern}}" class="gesture-display">
+      <text class="code-label">手势图案</text>
+      <text class="gesture-value">{{detail.gesture_pattern}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view wx:if="{{!detail.is_ended}}" class="action-row">
+      <view class="action-btn danger" bindtap="closeCheckin">关闭签到</view>
+      <view class="action-btn normal" bindtap="loadDetail">刷新</view>
+    </view>
+  </view>
+
+  <!-- 统计栏 -->
+  <view class="stats-bar">
+    <text>共 {{records.length}} 人</text>
+    <text class="stat-num present">已签到 {{stat.present || 0}}</text>
+    <text class="stat-num pending">未签到 {{stat.pending || 0}}</text>
+    <text class="stat-num absent">旷课 {{stat.absent || 0}}</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="empty-wrap">
+    <text class="empty-text">加载中...</text>
+  </view>
+
+  <!-- 学生列表 -->
+  <view wx:elif="{{records.length === 0}}" class="empty-wrap">
+    <text class="empty-text">暂无学生数据</text>
+  </view>
+
+  <view wx:else class="student-list">
+    <view wx:for="{{records}}" wx:key="id" class="student-row">
+      <view class="s-avatar" style="background: {{item._color}}">{{item._avatar}}</view>
+      <view class="s-info">
+        <text class="s-name">{{item.student_name || item.name || '-'}}</text>
+        <text class="s-no">{{item.student_no || item.no || '-'}}</text>
+      </view>
+      <view class="s-status-wrap">
+        <text class="status-tag tag-{{item.status || 'none'}}">{{statusMap[item.status] || '未签到'}}</text>
+      </view>
+      <view class="s-action">
+        <!-- 未签到：代签 -->
+        <block wx:if="{{!item.status}}">
+          <view class="op-btn primary" catchtap="teacherSign" data-student-id="{{item.student_id}}" data-name="{{item.student_name || item.name}}">代签</view>
+        </block>
+        <!-- 有状态：改状态 -->
+        <block wx:else>
+          <view class="op-btn small" catchtap="showStatusPicker" data-student-id="{{item.student_id}}" data-current-status="{{item.status}}">改状态</view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 状态选择 actionSheet -->
+<view wx:if="{{showPicker}}" class="picker-overlay" bindtap="hidePicker">
+  <view class="picker-panel" catchtap="stopProp">
+    <view class="picker-header">修改签到状态</view>
+    <view wx:for="{{statusOptions}}" wx:key="value"
+      class="picker-option" data-value="{{item.value}}"
+      bindtap="doUpdateStatus">
+      <text class="option-dot dot-{{item.value}}"></text>{{item.label}}
+    </view>
+    <view class="picker-cancel" bindtap="hidePicker">取消</view>
+  </view>
+</view>

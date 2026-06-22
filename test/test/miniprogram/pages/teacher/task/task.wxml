@@ -1,0 +1,110 @@
+<view class="container">
+  <view class="header-actions">
+    <view class="add-btn" bindtap="openAddTask">+ 发布任务</view>
+  </view>
+
+  <view wx:if="{{tasks.length === 0}}" class="empty">
+    <text>暂无任务数据</text>
+  </view>
+
+  <view wx:else class="task-list">
+    <view wx:for="{{tasks}}" class="task-card">
+      <view class="task-header">
+        <text class="task-title">{{item.title || '-'}}</text>
+        <text class="task-type">{{item.type === 'experiment' ? '实验任务' : '学习任务'}}</text>
+      </view>
+      <view class="task-detail">
+        <text>截止时间：{{item.deadline || '-'}}</text>
+      </view>
+      <view class="task-description">{{item.description || '-'}}</view>
+      <view class="task-actions">
+        <view class="action-btn" bindtap="viewScores" data-task="{{item}}">
+          评分 ({{item.submittedCount || 0}}/{{item.totalCount || 0}})
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加任务弹窗 -->
+  <view wx:if="{{showAddTask}}" class="modal-overlay" bindtap="closeAddTask">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text>发布任务</text>
+        <view class="close-btn" bindtap="closeAddTask">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">任务标题 *</text>
+          <input placeholder="请输入任务标题" value="{{newTask.title}}" data-field="title" bindinput="onTaskInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">任务类型</text>
+          <view class="radio-group">
+            <view 
+              wx:for="{{taskTypes}}" 
+              class="radio-item {{newTask.type === item.value ? 'active' : ''}}"
+              bindtap="onTaskInput"
+              data-field="type"
+              data-value="{{item.value}}"
+            >
+              {{item.label}}
+            </view>
+          </view>
+        </view>
+        <view class="form-item">
+          <text class="label">所属课程 *</text>
+          <picker mode="selector" range="{{courseNames}}" bindchange="onCourseSelect">
+            <view class="picker-value">{{selectedCourseName || '请选择课程'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">截止日期</text>
+          <picker mode="date" value="{{newTask.deadline}}" bindchange="onTaskInput" data-field="deadline">
+            <view class="picker-value">{{newTask.deadline || '请选择日期'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">任务描述</text>
+          <textarea placeholder="请输入任务描述" value="{{newTask.description}}" data-field="description" bindinput="onTaskInput" />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="btn cancel" bindtap="closeAddTask">取消</view>
+        <view class="btn confirm" bindtap="submitTask">发布</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评分弹窗 -->
+  <view wx:if="{{showScore}}" class="modal-overlay" bindtap="closeScore">
+    <view class="modal-content-large" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text>{{currentTask.title || '任务'}} - 评分</text>
+        <view class="close-btn" bindtap="closeScore">×</view>
+      </view>
+      <view class="modal-body">
+        <view wx:if="{{scores.length === 0}}" class="empty-small">
+          <text>暂无评分数据</text>
+        </view>
+        <view wx:else class="score-list">
+          <view wx:for="{{scores}}" class="score-item">
+            <view class="student-info">
+              <text class="name">{{item.studentName || item.name || '-'}}</text>
+              <text class="no">{{item.studentNo || item.no || '-'}}</text>
+            </view>
+            <view class="score-input-wrap">
+              <input 
+                type="digit" 
+                placeholder="评分" 
+                value="{{item.score}}"
+                data-index="{{index}}"
+                bindinput="onScoreInput"
+              />
+            </view>
+            <view class="save-btn" bindtap="saveScore" data-index="{{index}}">保存</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

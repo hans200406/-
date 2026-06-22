@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="page-header">
+    <text class="header-title">我的成绩</text>
+    <text class="header-subtitle">共 {{grades.length}} 门课程</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{grades.length === 0}}" class="empty">
+    <text class="empty-icon">📋</text>
+    <text>暂无已发布的成绩</text>
+    <text class="empty-hint">教师录入成绩后即可查看</text>
+  </view>
+
+  <view wx:else class="grade-list">
+    <view wx:for="{{grades}}" wx:key="scheduleId" class="grade-card {{item.hasScore ? 'has-score' : 'no-score'}}">
+      <view class="grade-left">
+        <text class="course-name">{{item.courseName || '未命名课程'}}</text>
+        <text class="course-meta">{{item.teacherName || ''}} · {{item.semesterName || ''}}</text>
+        <view class="course-tags">
+          <text wx:if="{{item.nature}}" class="tag">{{item.nature}}</text>
+          <text wx:if="{{item.className}}" class="tag">{{item.className}}</text>
+        </view>
+      </view>
+      <view class="grade-right">
+        <text class="score-value">{{item.scoreDisplay}}</text>
+        <text class="score-label">总评</text>
+      </view>
+    </view>
+  </view>
+</view>

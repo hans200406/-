@@ -1,0 +1,754 @@
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+/* 返回顶部栏 */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  color: #667eea;
+  font-size: 30rpx;
+}
+
+.back-icon {
+  font-size: 40rpx;
+  margin-right: 8rpx;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.placeholder {
+  width: 80rpx;
+}
+
+/* 服务类型卡片 */
+.service-cards {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.service-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.lab-icon {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.equip-icon {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.consum-icon {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.service-info {
+  flex: 1;
+}
+
+.service-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.service-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.service-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+.service-header {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.service-header .service-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 搜索区域 */
+.search-area {
+  display: flex;
+  padding: 20rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.search-input {
+  flex: 1;
+  padding: 20rpx;
+  border: 2rpx solid #eee;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.search-btn {
+  width: 120rpx;
+  height: 80rpx;
+  background: #667eea;
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  margin-left: 20rpx;
+}
+
+/* 设备列表 */
+.equipment-list, .consumable-list {
+  padding: 0 20rpx;
+}
+
+.equipment-item, .consumable-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.equipment-icon, .consumable-icon {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 16rpx;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.equipment-info, .consumable-info {
+  flex: 1;
+}
+
+.equipment-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.equipment-name, .consumable-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.important-tag {
+  font-size: 22rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.equipment-model, .consumable-spec {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.equipment-stock, .consumable-stock {
+  font-size: 24rpx;
+  color: #667eea;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.equipment-action, .consumable-action {
+  margin-left: 20rpx;
+}
+
+.add-btn {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+/* 已选项目 */
+.selected-equipment, .selected-consumables {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+
+.selected-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #667eea;
+  font-weight: normal;
+}
+
+.selected-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.selected-item:last-child {
+  border-bottom: none;
+}
+
+.selected-info {
+  flex: 1;
+}
+
+.selected-name {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+}
+
+.selected-model, .selected-spec {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.selected-control {
+  display: flex;
+  align-items: center;
+}
+
+.qty-btn {
+  width: 50rpx;
+  height: 50rpx;
+  background: #f0f0f0;
+  color: #666;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.qty {
+  margin: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  min-width: 40rpx;
+  text-align: center;
+}
+
+.remove-btn {
+  width: 40rpx;
+  height: 40rpx;
+  background: #fff3cd;
+  color: #856404;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-left: 10rpx;
+}
+
+/* 表单 */
+.borrow-form, .consumable-form {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+}
+
+.borrow-form .form-item {
+  margin-bottom: 30rpx;
+}
+
+.borrow-form .form-item:last-child {
+  margin-bottom: 0;
+}
+
+.borrow-form .label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+.borrow-form .label .required {
+  color: #ff4d4f;
+  margin-left: 4rpx;
+}
+
+.borrow-form textarea {
+  width: 100%;
+  min-height: 150rpx;
+  padding: 20rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.borrow-form input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 20rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  line-height: 88rpx;
+}
+
+.borrow-form .picker-value {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 20rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  line-height: 88rpx;
+}
+
+.borrow-form .picker-placeholder {
+  color: #999;
+}
+
+.borrow-form .duration-display {
+  padding: 20rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+}
+
+.borrow-form .duration-text {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.borrow-form .switch-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.borrow-form .switch-label {
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.borrow-form .switch-label.switch-disabled {
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* 提交区域 */
+.submit-area {
+  padding: 20rpx;
+  margin: 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.submit-area .submit-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  padding: 20rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  font-size: 30rpx;
+  color: #666;
+  border-bottom: 4rpx solid transparent;
+}
+
+.tab-item.active {
+  color: #667eea;
+  border-bottom-color: #667eea;
+  font-weight: bold;
+}
+
+.filter-area {
+  background: #fff;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.filter-label {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.filter-item .picker-value {
+  flex: 1;
+  padding: 20rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.query-btn {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  margin-top: 20rpx;
+}
+
+.room-list, .my-reservations {
+  padding: 20rpx;
+}
+
+.room-item, .reservation-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.room-header, .reservation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.category-tag {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  background: #e8f4fd;
+  color: #4A90E2;
+  border-radius: 10rpx;
+  margin-top: 8rpx;
+}
+
+.room-name, .reservation-project {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.room-code {
+  font-size: 24rpx;
+  color: #667eea;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.room-building {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.room-status {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.room-status.available {
+  background: #d4edda;
+  color: #155724;
+}
+
+.reservation-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 24rpx;
+  min-width: 120rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.reservation-status .status-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.reservation-status .status-text {
+  font-weight: bold;
+}
+
+.reservation-status.pending {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+  color: #856404;
+  border: 2rpx solid #ffeeba;
+}
+
+.reservation-status.approved {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  color: #155724;
+  border: 2rpx solid #c3e6cb;
+}
+
+.reservation-status.rejected {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  color: #721c24;
+  border: 2rpx solid #f5c6cb;
+}
+
+.reservation-status.completed {
+  background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+  color: #495057;
+  border: 2rpx solid #dee2e6;
+}
+
+.reservation-status.cancelled {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  color: #6c757d;
+  border: 2rpx solid #e9ecef;
+}
+
+.room-details {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  width: 50%;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.reservation-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.info-icon {
+  font-size: 26rpx;
+  margin-right: 12rpx;
+  width: 40rpx;
+}
+
+.info-text {
+  font-size: 26rpx;
+  color: #666;
+  flex: 1;
+}
+
+.reservation-actions {
+  margin-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.reservation-actions button {
+  width: 100%;
+  height: 80rpx;
+  background: #f8f9fa;
+  color: #666;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 100rpx;
+  color: #999;
+  font-size: 30rpx;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-btn {
+  font-size: 36rpx;
+  color: #999;
+}
+
+.modal-body {
+  padding: 30rpx;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.form-item input, .form-item textarea {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  font-size: 30rpx;
+}
+
+.form-item textarea {
+  height: 150rpx;
+}
+
+.picker-value {
+  padding: 20rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  font-size: 30rpx;
+  color: #666;
+}
+
+.modal-footer {
+  display: flex;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.cancel-btn {
+  flex: 1;
+  height: 80rpx;
+  background: #f8f9fa;
+  color: #666;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  margin-right: 20rpx;
+}
+
+.submit-btn {
+  flex: 1;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+}

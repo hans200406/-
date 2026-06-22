@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+
+# Java/Maven build output
+target/
+*.class
+
+# Runtime uploads and logs
+uploads/
+**/uploads/
+*.log
+logs/
+
+# IDE/editor files
+.idea/
+.vscode/
+.trae/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local/private configuration
+.env
+.env.*
+*.local
+project.private.config.json
+**/application.yml
+wms.sql
+*.db
+
+# Generated temporary/backup documents
+*_压缩前备份.docx
+srs_template.pdf

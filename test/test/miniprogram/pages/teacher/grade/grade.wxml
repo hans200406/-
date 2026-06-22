@@ -1,0 +1,69 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{!showGrade}}">
+    <view wx:if="{{courses.length === 0}}" class="empty">
+      <text>暂无课程数据</text>
+    </view>
+
+    <view wx:else class="course-list">
+      <view class="section-title">选择课程录入成绩</view>
+      <view wx:for="{{courses}}" class="course-card" bindtap="selectCourse" data-course="{{item}}">
+        <view class="course-name">{{item.courseName || item.name || '-'}}</view>
+        <view class="course-info">
+          <text>{{item.classroom || '-'}}</text>
+          <text>{{item.weekDay || '-'}} {{item.startTime || '-'}}</text>
+        </view>
+        <view class="course-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成绩录入 -->
+  <view wx:else class="grade-panel">
+    <view class="panel-header">
+      <view class="back-btn" bindtap="closeGrade">‹ 返回</view>
+      <text class="panel-title">{{currentCourse.courseName || currentCourse.name}} - 成绩录入</text>
+    </view>
+
+    <view wx:if="{{students.length === 0}}" class="empty">
+      <text>暂无学生数据</text>
+    </view>
+
+    <view wx:else class="grade-list">
+      <view wx:for="{{students}}" class="grade-item">
+        <view class="student-info">
+          <text class="student-name">{{item.studentName || item.name || '-'}}</text>
+          <text class="student-no">{{item.studentNo || item.no || '-'}}</text>
+        </view>
+        <view class="score-input">
+          <input 
+            type="digit" 
+            placeholder="成绩" 
+            value="{{item.score}}"
+            data-index="{{index}}"
+            bindinput="onScoreInput"
+          />
+        </view>
+        <view class="save-btn" bindtap="saveScore" data-index="{{index}}">保存</view>
+      </view>
+
+      <view class="comment-section">
+        <view class="section-title">评语（可选）</view>
+        <view wx:for="{{students}}" class="comment-item">
+          <text class="comment-label">{{item.studentName || item.name}}:</text>
+          <textarea 
+            placeholder="输入评语" 
+            value="{{item.comment}}"
+            data-index="{{index}}"
+            bindinput="onCommentInput"
+          />
+        </view>
+      </view>
+
+      <view class="save-all-btn" bindtap="saveAll">批量保存</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,223 @@
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* ========== 教师端：搜索栏 ========== */
+.search-bar {
+  padding: 16rpx 24rpx;
+  background: #fff;
+}
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f5f6fa;
+  border-radius: 36rpx;
+  padding: 12rpx 24rpx;
+}
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* ========== 教师端：课程列表 ========== */
+.course-list-t {
+  padding: 16rpx 24rpx;
+}
+.course-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.course-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+.icon-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: rgba(255,255,255,0.9);
+}
+.course-info-t {
+  flex: 1;
+  min-width: 0;
+}
+.info-top {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 6rpx;
+}
+.course-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tag {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+.tag.pinned {
+  color: #999;
+  background: #f0f0f0;
+  border: 1rpx solid #e0e0e0;
+}
+.course-teacher {
+  font-size: 24rpx;
+  color: #999;
+}
+.arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 加载/空状态（共用） */
+.loading {
+  text-align: center;
+  padding: 200rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 0;
+}
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 16rpx;
+}
+.empty text:last-child {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ========== 学生端：页面标题 ========== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 30rpx 10rpx;
+}
+.header-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #303133;
+}
+.header-subtitle {
+  font-size: 26rpx;
+  color: #909399;
+}
+
+/* ========== 学生端：课程卡片列表 ========== */
+.course-list-s {
+  padding: 20rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.course-card {
+  display: flex;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+/* 卡片封面 */
+.card-cover {
+  width: 180rpx;
+  min-height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.cover-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 4rpx;
+}
+.card-badge {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  color: #fff;
+}
+.badge-centralized { background-color: #409eff; }
+.badge-approved-reservation,
+.badge-approved-teaching { background-color: #67c23a; }
+.badge-cancelled { background-color: #f56c6c; }
+
+/* 卡片内容 */
+.card-body {
+  flex: 1;
+  padding: 24rpx 24rpx 24rpx 12rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.card-body .course-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-body .course-teacher {
+  font-size: 26rpx;
+  color: #909399;
+  margin-bottom: 12rpx;
+}
+.course-info {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+.info-tag {
+  font-size: 22rpx;
+  color: #b0b0b0;
+  background: #f5f7fa;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+/* 右侧箭头 */
+.card-arrow {
+  display: flex;
+  align-items: center;
+  padding-right: 24rpx;
+  font-size: 36rpx;
+  color: #c0c4cc;
+}

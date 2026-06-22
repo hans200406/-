@@ -1,0 +1,184 @@
+<view class="container">
+  <!-- Tab 切换栏 -->
+  <view class="tab-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- ========== Tab: 任务 ========== -->
+  <view wx:if="{{activeTab === 'task'}}" class="tab-content">
+    <!-- 功能入口列表 -->
+    <view class="fn-list">
+      <view class="fn-item" bindtap="goToPublishCheckin">
+        <view class="fn-icon blue">📋</view>
+        <view class="fn-body">
+          <text class="fn-name">签到</text>
+          <text class="fn-desc">发布签到，支持签到码/二维码/拍照/手势</text>
+        </view>
+        <text class="fn-arrow">›</text>
+      </view>
+      <view class="fn-item" bindtap="goToPublishDiscussion">
+        <view class="fn-icon green">💬</view>
+        <view class="fn-body">
+          <text class="fn-name">讨论</text>
+          <text class="fn-desc">发起课程讨论话题</text>
+        </view>
+        <text class="fn-arrow">›</text>
+      </view>
+      <view class="fn-item" bindtap="goToPublishHomework">
+        <view class="fn-icon orange">📝</view>
+        <view class="fn-body">
+          <text class="fn-name">作业/考试</text>
+          <text class="fn-desc">发布作业或考试安排</text>
+        </view>
+        <text class="fn-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== Tab: 章节 ========== -->
+  <view wx:if="{{activeTab === 'chapter'}}" class="tab-content">
+    <!-- 课程信息卡片 -->
+    <view class="info-card" wx:if="{{course}}">
+      <view class="info-card-title">课程信息</view>
+      <view class="info-row"><text class="ilabel">课程名称</text><text class="ivalue">{{course.courseName || '-'}}</text></view>
+      <view class="info-row"><text class="ilabel">班级</text><text class="ivalue">{{course.className || '-'}}</text></view>
+      <view class="info-row"><text class="ilabel">学期</text><text class="ivalue">{{course.semesterName || '-'}}</text></view>
+      <view class="info-row" wx:if="{{course.roomNumber || course.buildingName}}">
+        <text class="ilabel">教室</text><text class="ivalue">{{course.buildingName || ''}}{{course.roomNumber || '-'}}</text>
+      </view>
+      <view class="info-row" wx:if="{{course.weekRange}}"><text class="ilabel">周次</text><text class="ivalue">第{{course.weekRange}}周</text></view>
+    </view>
+
+    <!-- 选课学生列表 -->
+    <view class="section-header-row">
+      <text class="section-title">选课学生（{{students.length}}人）</text>
+      <view class="add-btn-sm" bindtap="openStudentSearch">+ 添加学生</view>
+    </view>
+
+    <view wx:if="{{studentsLoading}}" class="empty-mini"><text>加载中...</text></view>
+    <view wx:elif="{{students.length === 0}}" class="empty-mini"><text>暂无选课学生</text></view>
+    <view wx:else class="student-list">
+      <view wx:for="{{students}}" class="student-row">
+        <view class="s-avatar">{{item.studentName ? item.studentName[0] : '?'}}</view>
+        <view class="s-info">
+          <text class="s-name">{{item.studentName || '-'}}</text>
+          <text class="s-no">{{item.no || '-'}}</text>
+        </view>
+        <view class="remove-btn-xs" bindtap="removeStudent" data-index="{{index}}">移除</view>
+      </view>
+    </view>
+
+    <!-- 添加学生弹窗 -->
+    <view wx:if="{{showStudentSearch}}" class="modal-overlay" bindtap="closeStudentSearch">
+      <view class="modal-content-large" catchtap="stopPropagation">
+        <view class="modal-header"><text>添加学生</text><view class="close-btn" bindtap="closeStudentSearch">×</view></view>
+        <view class="modal-body">
+          <view class="search-box-inline">
+            <input placeholder="搜索学号/姓名" value="{{searchKeyword}}" bindinput="onSearchInput"/>
+            <view class="search-btn-sm" bindtap="doSearchStudent">搜索</view>
+          </view>
+          <view wx:if="{{searchResults.length > 0}}" class="search-results">
+            <view wx:for="{{searchResults}}" class="sr-item">
+              <text class="sr-name">{{item.name}}</text>
+              <text class="sr-no">{{item.no}}</text>
+              <view class="add-btn-xs" bindtap="addStudent" data-student="{{item}}">添加</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== Tab: 更多 ========== -->
+  <view wx:if="{{activeTab === 'more'}}" class="tab-content">
+
+    <!-- ===== 签到管理 ===== -->
+    <view class="sub-section">
+      <view class="section-header-row">
+        <text class="section-title">签到码签到</text>
+        <view class="add-btn-sm" bindtap="goToCheckinList">发布签到</view>
+      </view>
+
+      <view wx:if="{{checkinList.length === 0}}" class="empty-mini">
+        <text>暂无签到记录，点击发布签到开始</text>
+      </view>
+      <view wx:else class="checkin-list">
+        <view wx:for="{{checkinList}}" class="checkin-row">
+          <view class="ci-icon gray">签到</view>
+          <view class="ci-info">
+            <text class="ci-title">签到码签到</text>
+            <text class="ci-time">结束时间：{{item.time}}</text>
+          </view>
+          <text class="ci-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 成绩录入 ===== -->
+    <view class="sub-section">
+      <view class="section-header-row">
+        <text class="section-title">成绩录入</text>
+      </view>
+
+      <!-- 权重配置 -->
+      <view class="weight-config">
+        <view class="wc-title">权重配置（合计：{{weightSum}}%）</view>
+        <view class="wc-items">
+          <view class="wc-item">
+            <text class="wclabel">平时</text>
+            <input type="digit" value="{{weightRegular}}" data-field="regular" bindinput="onWeightInput" class="wc-input"/>
+            <text>%</text>
+          </view>
+          <view class="wc-item">
+            <text class="wclabel">期末</text>
+            <input type="digit" value="{{weightExam}}" data-field="exam" bindinput="onWeightInput" class="wc-input"/>
+            <text>%</text>
+          </view>
+          <view class="wc-item">
+            <text class="wclabel">实验</text>
+            <input type="digit" value="{{weightExperiment}}" data-field="experiment" bindinput="onWeightInput" class="wc-input"/>
+            <text>%</text>
+          </view>
+        </view>
+        <view class="save-weight-btn" bindtap="saveConfig">保存权重</view>
+      </view>
+
+      <!-- 学生成绩表格 -->
+      <view class="grade-table-wrap">
+        <view wx:if="{{gradeStudents.length === 0 && !gradeLoading}}" class="empty-mini">
+          <text>暂无学生数据</text>
+        </view>
+        <view wx:elif="{{gradeLoading}}" class="empty-mini"><text>加载中...</text></view>
+        <view wx:else class="grade-table-inner">
+          <view class="grade-header">
+            <text class="gh-cell" style="width:120rpx">姓名</text>
+            <text class="gh-cell" style="width:100rpx">学号</text>
+            <text class="gh-cell" style="width:110rpx">平时</text>
+            <text class="gh-cell" style="width:110rpx">期末</text>
+            <text class="gh-cell" style="width:110rpx">实验</text>
+            <text class="gh-cell" style="width:80rpx;text-align:right">总评</text>
+          </view>
+          <view wx:for="{{gradeStudents}}" class="grade-row">
+            <text class="gr-name">{{item.studentName || '-'}}</text>
+            <text class="gr-no">{{item.no || '-'}}</text>
+            <input type="digit" placeholder="平时" value="{{item.regularScore}}" data-index="{{index}}" data-field="regularScore" bindinput="onGradeInput" class="gr-input"/>
+            <input type="digit" placeholder="期末" value="{{item.examScore}}" data-index="{{index}}" data-field="examScore" bindinput="onGradeInput" class="gr-input"/>
+            <input type="digit" placeholder="实验" value="{{item.experimentScore}}" data-index="{{index}}" data-field="experimentScore" bindinput="onGradeInput" class="gr-input"/>
+            <text class="gr-total">{{item.totalScore != null ? item.totalScore : '-'}}</text>
+          </view>
+          <view class="save-all-btn" bindtap="saveAllGrades" loading="{{gradeSaving}}">保存成绩</view>
+          <view class="publish-btn" bindtap="publishGrades" loading="{{gradePublishing}}">{{publishStatus === 'published' ? '重新发布成绩' : '发布成绩（学生可见）'}}</view>
+          <view wx:if="{{publishStatus === 'published'}}" class="published-tip">成绩已发布，学生可查看</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

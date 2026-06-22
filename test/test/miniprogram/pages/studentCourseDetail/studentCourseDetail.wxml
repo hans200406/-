@@ -1,0 +1,123 @@
+<view class="container">
+  <!-- 课程信息卡片 -->
+  <view class="info-card">
+    <view class="card-cover" style="background: {{coverColor}}">
+      <text class="cover-text">{{coverText}}</text>
+    </view>
+    <view class="card-body">
+      <text class="course-name">{{course.courseName || '未命名课程'}}</text>
+      <view class="info-row">
+        <text class="label">授课教师</text>
+        <text class="value">{{course.teacherName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">班级</text>
+        <text class="value">{{course.className || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">学期</text>
+        <text class="value">{{course.semesterName || '-'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动Tab -->
+  <view class="tabs-bar">
+    <view class="tab-item {{activeTab === 'checkin' ? 'active' : ''}}" bindtap="switchTab" data-tab="checkin">签到</view>
+    <view class="tab-item {{activeTab === 'homework' ? 'active' : ''}}" bindtap="switchTab" data-tab="homework">作业</view>
+    <view class="tab-item {{activeTab === 'exam' ? 'active' : ''}}" bindtap="switchTab" data-tab="exam">考试</view>
+    <view class="tab-item {{activeTab === 'discussion' ? 'active' : ''}}" bindtap="switchTab" data-tab="discussion">讨论</view>
+  </view>
+
+  <!-- 签到列表 -->
+  <view wx:if="{{activeTab === 'checkin'}}" class="activity-list">
+    <view wx:if="{{checkinLoading}}" class="status-text"><text>加载中...</text></view>
+    <view wx:elif="{{checkinList.length === 0}}" class="status-text"><text>暂无签到</text></view>
+    <view wx:else>
+      <view wx:for="{{checkinList}}" wx:key="id" class="act-item" bindtap="goToCheckin" data-id="{{item.id}}">
+        <view class="act-icon checkin-icon">📋</view>
+        <view class="act-middle">
+          <text class="act-title">{{item.title || '签到'}}</text>
+          <text class="act-meta">{{item.checkin_type === 'qrcode' ? '二维码' : item.checkin_type === 'photo' ? '拍照' : item.checkin_type === 'gesture' ? '手势' : '数字码'}} · {{item.created_at}}</text>
+        </view>
+        <view class="act-status {{checkinStatusMap[item.id] ? '' : 'pending'}}">
+          <text>{{checkinStatusMap[item.id] ? (checkinStatusMap[item.id] === 'present' ? '已签' : checkinStatusMap[item.id] === 'late' ? '迟到' : '已签') : (item.is_ended ? '已结束' : '去签到')}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 作业列表 -->
+  <view wx:if="{{activeTab === 'homework'}}" class="activity-list">
+    <view wx:if="{{homeworkLoading}}" class="status-text"><text>加载中...</text></view>
+    <view wx:elif="{{homeworkList.length === 0}}" class="status-text"><text>暂无作业</text></view>
+    <view wx:else>
+      <view wx:for="{{homeworkList}}" wx:key="id" class="act-item">
+        <view class="act-icon hw-icon">📝</view>
+        <view class="act-middle">
+          <text class="act-title">{{item.title || '作业'}}</text>
+          <text class="act-meta">截止：{{item.deadline || '未设置'}} · {{item.created_at}}</text>
+        </view>
+        <view class="act-status {{submissionInfoMap[item.id] ? '' : 'pending'}}">
+          <text>{{submissionInfoMap[item.id] ? (submissionInfoMap[item.id].status === 'graded' ? '已评分' : submissionInfoMap[item.id].status === 'returned' ? '已打回' : '已提交') : '未提交'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 考试列表 -->
+  <view wx:if="{{activeTab === 'exam'}}" class="activity-list">
+    <view wx:if="{{examLoading}}" class="status-text"><text>加载中...</text></view>
+    <view wx:elif="{{examList.length === 0}}" class="status-text"><text>暂无考试</text></view>
+    <view wx:else>
+      <view wx:for="{{examList}}" wx:key="id" class="act-item">
+        <view class="act-icon exam-icon">📄</view>
+        <view class="act-middle">
+          <text class="act-title">{{item.title || '考试'}}</text>
+          <text class="act-meta">{{item.exam_date || '-'}} · {{item.duration ? item.duration + '分钟' : ''}} · {{item.created_at}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 讨论列表 -->
+  <view wx:if="{{activeTab === 'discussion'}}" class="activity-list">
+    <view wx:if="{{discussionLoading}}" class="status-text"><text>加载中...</text></view>
+    <view wx:elif="{{discussionList.length === 0}}" class="status-text"><text>暂无讨论</text></view>
+    <view wx:else>
+      <view wx:for="{{discussionList}}" wx:key="id" class="act-item">
+        <view class="act-item-full">
+          <text class="act-title">{{item.title || '讨论'}}</text>
+          <text class="act-content">{{item.content || ''}}</text>
+          <text class="act-meta">{{item.created_at}} · {{item.status === 'closed' ? '已关闭' : '进行中'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 同学列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">选课学生</text>
+      <text class="section-count">共 {{students.length}} 人</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-text">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{students.length === 0}}" class="empty-text">
+      <text>暂无学生数据</text>
+    </view>
+
+    <view wx:else class="student-list">
+      <view wx:for="{{students}}" wx:key="studentId" class="student-item">
+        <view class="student-avatar">{{item.studentName ? item.studentName[0] : '?'}}</view>
+        <view class="student-info">
+          <text class="student-name">{{item.studentName || '-'}}</text>
+          <text class="student-no">{{item.no || item.studentNo || '-'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

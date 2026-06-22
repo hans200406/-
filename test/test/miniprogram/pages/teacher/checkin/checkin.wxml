@@ -1,0 +1,57 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else>
+    <view class="tabs">
+      <view 
+        class="tab-item {{activeTab === 'today' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="today"
+      >
+        今日课程
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'all' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="all"
+      >
+        全部课程
+      </view>
+    </view>
+
+    <view wx:if="{{(activeTab === 'today' && todayCourses.length === 0) || (activeTab === 'all' && courses.length === 0)}}" class="empty">
+      <text>暂无课程数据</text>
+    </view>
+
+    <view wx:else class="course-list">
+      <block wx:if="{{activeTab === 'today'}}">
+        <view wx:for="{{todayCourses}}" class="course-card" bindtap="selectCourse" data-course="{{item}}">
+          <view class="course-tag today">今日</view>
+          <view class="course-info">
+            <view class="course-name">{{item.courseName || item.name || '-'}}</view>
+            <view class="course-detail">
+              <text>{{item.roomNumber || item.classroom || '-'}}</text>
+              <text>{{item.sectionName || item.startTime || '-'}}</text>
+            </view>
+          </view>
+          <view class="course-arrow">›</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view wx:for="{{courses}}" class="course-card" bindtap="selectCourse" data-course="{{item}}">
+          <view class="course-tag">第{{item.weekday || '-'}}周{{item.weekRange || ''}}</view>
+          <view class="course-info">
+            <view class="course-name">{{item.courseName || item.name || '-'}}</view>
+            <view class="course-detail">
+              <text>{{item.roomNumber || item.classroom || '-'}}</text>
+              <text>{{item.sectionName || item.startTime || '-'}}</text>
+            </view>
+          </view>
+          <view class="course-arrow">›</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

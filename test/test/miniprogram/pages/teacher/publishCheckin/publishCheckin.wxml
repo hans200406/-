@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">标题</text>
+      <input placeholder="请输入签到标题" value="{{title}}" bindinput="onTitleInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">签到类型</text>
+      <view class="type-grid">
+        <view wx:for="{{checkinTypes}}" wx:key="value"
+          class="type-item {{checkinType === item.value ? 'active' : ''}}"
+          bindtap="selectType" data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">时长（分钟）</text>
+      <input type="digit" placeholder="留空则不限时" value="{{durationMinutes}}" bindinput="onDurationInput"/>
+    </view>
+
+    <view class="form-item">
+      <view class="switch-row">
+        <text class="label">允许补签</text>
+        <switch checked="{{allowMakeup}}" bindchange="onMakeupChange" color="#4A90E2"/>
+      </view>
+    </view>
+  </view>
+
+  <view class="publish-btn {{publishing ? 'disabled' : ''}}" bindtap="publish">
+    {{publishing ? '发布中...' : '发布签到'}}
+  </view>
+</view>

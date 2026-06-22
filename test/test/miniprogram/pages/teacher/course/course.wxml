@@ -1,0 +1,121 @@
+<view class="container">
+  <view class="header-actions">
+    <view class="add-btn" bindtap="openAddCourse">+ 发布课程</view>
+  </view>
+
+  <view wx:if="{{courses.length === 0}}" class="empty">
+    <text>暂无课程数据</text>
+  </view>
+
+  <view wx:else class="course-list">
+    <view wx:for="{{courses}}" class="course-card">
+      <view class="course-header">
+        <text class="course-name">{{item.courseName || item.name || item.remark || '未命名课程'}}</text>
+        <text class="course-date">
+          <block wx:if="{{item.semesterName}}">{{item.semesterName}} </block>
+          <block wx:if="{{item.weekday}}">周{{item.weekday}}</block>
+          <block wx:if="{{item.weekRange}}"> 第{{item.weekRange}}周</block>
+          <block wx:if="{{!item.semesterName && !item.weekday && item.remark}}">{{item.remark}}</block>
+        </text>
+      </view>
+      <view class="course-detail">
+        <text>{{item.buildingName || ''}}{{item.roomNumber || item.classroom || '待定'}}</text>
+        <text>{{item.sectionName || item.startTime || '时间待定'}}<block wx:if="{{item.className}}"> | {{item.className}}</block></text>
+      </view>
+      <view class="course-actions">
+        <view class="action-btn" bindtap="viewStudents" data-course="{{item}}">
+          管理学生
+        </view>
+        <view class="delete-btn" bindtap="deleteCourse" data-id="{{item.id}}" data-name="{{item.courseName || item.name || '该课程'}}">
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加课程弹窗 -->
+  <view wx:if="{{showAddCourse}}" class="modal-overlay" bindtap="closeAddCourse">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text>发布课程</text>
+        <view class="close-btn" bindtap="closeAddCourse">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">课程名称 *</text>
+          <input placeholder="请输入课程名称" value="{{newCourse.courseName}}" data-field="courseName" bindinput="onCourseInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">上课地点</text>
+          <input placeholder="请输入上课地点" value="{{newCourse.classroom}}" data-field="classroom" bindinput="onCourseInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">上课日期 *</text>
+          <picker mode="date" value="{{newCourse.date}}" bindchange="onCourseInput" data-field="date">
+            <view class="picker-value">{{newCourse.date || '请选择日期'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">开始时间</text>
+          <picker mode="time" value="{{newCourse.startTime}}" bindchange="onCourseInput" data-field="startTime">
+            <view class="picker-value">{{newCourse.startTime || '请选择时间'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">结束时间</text>
+          <picker mode="time" value="{{newCourse.endTime}}" bindchange="onCourseInput" data-field="endTime">
+            <view class="picker-value">{{newCourse.endTime || '请选择时间'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">课程描述</text>
+          <textarea placeholder="请输入课程描述" value="{{newCourse.description}}" data-field="description" bindinput="onCourseInput" />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="btn cancel" bindtap="closeAddCourse">取消</view>
+        <view class="btn confirm" bindtap="submitCourse">发布</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学生管理弹窗 -->
+  <view wx:if="{{showAddStudent}}" class="modal-overlay" bindtap="closeAddStudent">
+    <view class="modal-content-large" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text>{{currentCourse.courseName || currentCourse.name || '课程'}} - 学生管理</text>
+        <view class="close-btn" bindtap="closeAddStudent">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="search-box">
+          <input placeholder="搜索学号/姓名" value="{{searchStudentNo}}" bindinput="onSearchStudent" />
+          <view class="search-btn" bindtap="searchStudent">搜索</view>
+        </view>
+
+        <view wx:if="{{searchStudentResult.length > 0}}" class="search-result">
+          <view wx:for="{{searchStudentResult}}" class="search-item">
+            <view class="student-info">
+              <text class="name">{{item.name}}</text>
+              <text class="no">{{item.no}}</text>
+            </view>
+            <view class="add-btn-small" bindtap="addStudent" data-student="{{item}}">添加</view>
+          </view>
+        </view>
+
+        <view class="section-title">已添加学生</view>
+        <view wx:if="{{students.length === 0}}" class="empty-small">
+          <text>暂无学生</text>
+        </view>
+        <view wx:else class="student-list">
+          <view wx:for="{{students}}" class="student-item">
+            <view class="student-info">
+              <text class="name">{{item.studentName || item.name}}</text>
+              <text class="no">{{item.studentNo || item.no}}</text>
+            </view>
+            <view class="remove-btn" bindtap="removeStudent" data-index="{{index}}">移除</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

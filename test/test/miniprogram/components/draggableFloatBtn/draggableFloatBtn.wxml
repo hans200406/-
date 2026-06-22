@@ -1,0 +1,6 @@
+<view class="drag-btn {{dragging ? 'dragging' : ''}}"
+  style="left:{{x}}px; top:{{y}}px; width:{{size}}; height:{{size}};"
+  bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd"
+  catchtap="onTap">
+  <text class="btn-text">+</text>
+</view>

@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">标题 *</text>
+      <input placeholder="请输入讨论标题" value="{{title}}" bindinput="onTitleInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">内容</text>
+      <textarea placeholder="请输入讨论内容" value="{{content}}" bindinput="onContentInput" auto-height/>
+    </view>
+  </view>
+
+  <view class="publish-btn {{publishing ? 'disabled' : ''}}" bindtap="publish">
+    {{publishing ? '发布中...' : '发布讨论'}}
+  </view>
+</view>

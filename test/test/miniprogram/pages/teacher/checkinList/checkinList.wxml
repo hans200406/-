@@ -1,0 +1,39 @@
+<view class="container">
+  <!-- 可拖拽发布按钮 -->
+  <drag-btn page-key="checkinList" bindtap="goToPublish" />
+
+  <!-- 签到列表 -->
+  <view wx:if="{{loading}}" class="empty-wrap">
+    <text class="empty-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty-wrap">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无签到记录</text>
+    <text class="empty-hint">点击右上角 + 发布签到</text>
+  </view>
+
+  <view wx:else class="checkin-list">
+    <view wx:for="{{list}}" wx:key="id" class="checkin-item" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="ci-left">
+        <view class="ci-icon-wrap {{item.is_ended ? 'ended' : 'active'}}">📋</view>
+      </view>
+      <view class="ci-middle">
+        <view class="ci-title-row">
+          <text class="ci-title">{{item.title || '签到'}}</text>
+          <text class="ci-status-tag {{item.is_ended ? 'tag-ended' : 'tag-active'}}">{{item.is_ended ? '已结束' : '进行中'}}</text>
+        </view>
+        <view class="ci-meta">
+          <text class="ci-type">{{typeMap[item.checkin_type] || item.checkin_type}}</text>
+          <text wx:if="{{item.checkin_type === 'code' && item.checkin_code}}" class="ci-code">码：{{item.checkin_code}}</text>
+          <text wx:if="{{item.checkin_type === 'gesture' && item.gesture_pattern}}" class="ci-code">手势：{{item.gesture_pattern}}</text>
+          <text class="ci-time">{{item.created_at || '-'}}</text>
+        </view>
+      </view>
+      <view class="ci-right">
+        <text wx:if="{{!item.is_ended}}" class="ci-end-btn" catchtap="endCheckin" data-id="{{item.id}}" data-index="{{index}}">结束</text>
+        <text class="ci-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

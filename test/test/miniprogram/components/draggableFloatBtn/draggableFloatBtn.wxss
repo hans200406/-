@@ -1,0 +1,23 @@
+.drag-btn {
+  position: fixed;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A90E2, #357ABD);
+  box-shadow: 0 4rpx 16rpx rgba(74,144,226,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: box-shadow 0.2s;
+}
+.drag-btn.dragging {
+  box-shadow: 0 8rpx 24rpx rgba(74,144,226,0.6);
+  transform: scale(1.05);
+}
+.btn-text {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: bold;
+  line-height: 1;
+}

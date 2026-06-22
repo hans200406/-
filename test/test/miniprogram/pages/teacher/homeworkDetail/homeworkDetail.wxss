@@ -1,0 +1,42 @@
+.container { min-height: 100vh; background: #f5f6fa; padding: 24rpx; }
+
+.info-card { background: #fff; border-radius: 16rpx; padding: 28rpx 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
+.info-header { display: flex; align-items: center; gap: 12rpx; margin-bottom: 16rpx; }
+.info-title { font-size: 34rpx; font-weight: 700; color: #333; }
+.i-type-tag { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; color: #fa8c16; background: rgba(250,140,22,0.08); }
+.info-content { display: block; font-size: 28rpx; color: #666; line-height: 1.6; margin-bottom: 16rpx; }
+.info-row { display: flex; padding: 8rpx 0; }
+.il { width: 140rpx; font-size: 26rpx; color: #999; flex-shrink: 0; }
+.iv { flex: 1; font-size: 26rpx; color: #333; }
+.info-time { font-size: 24rpx; color: #bbb; margin-top: 12rpx; }
+
+.stats-bar { display: flex; align-items: center; gap: 12rpx; padding: 20rpx 0; margin-top: 16rpx; font-size: 24rpx; color: #999; }
+.stat-num { padding: 4rpx 14rpx; border-radius: 8rpx; font-size: 22rpx; }
+.stat-num.done { color: #52c41a; background: rgba(82,196,26,0.06); }
+.stat-num.none { color: #999; background: #f5f5f5; }
+
+.empty-wrap { text-align: center; padding: 120rpx 0; }
+.empty-text { font-size: 28rpx; color: #999; }
+
+/* 提交列表 */
+.submission-list { display: flex; flex-direction: column; gap: 12rpx; }
+.sub-row { display: flex; align-items: center; background: #fff; border-radius: 12rpx; padding: 18rpx 20rpx; box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.03); }
+.s-avatar { width: 64rpx; height: 64rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26rpx; font-weight: 600; color: #fff; margin-right: 14rpx; flex-shrink: 0; }
+.s-info { flex: 1; min-width: 0; }
+.s-name { display: block; font-size: 27rpx; font-weight: 500; color: #333; }
+.s-no { display: block; font-size: 22rpx; color: #999; margin-top: 4rpx; }
+.s-status-wrap { text-align: right; margin-right: 12rpx; flex-shrink: 0; }
+.status-tag { font-size: 22rpx; padding: 4rpx 12rpx; border-radius: 8rpx; display: block; }
+.tag-submitted { color: #52c41a; background: rgba(82,196,26,0.08); }
+.tag-returned { color: #F5222D; background: rgba(245,34,45,0.08); }
+.tag-none { color: #999; background: #f5f5f5; }
+.s-time { font-size: 20rpx; color: #bbb; display: block; margin-top: 4rpx; }
+.s-action { display: flex; align-items: center; gap: 8rpx; flex-shrink: 0; }
+.grade-in { width: 80rpx; height: 56rpx; font-size: 24rpx; text-align: center; background: #f8f9fa; border: 1rpx solid #e0e0e0; border-radius: 8rpx; }
+.op-btn-sm { font-size: 22rpx; color: #4A90E2; padding: 8rpx 16rpx; border: 1rpx solid #4A90E2; border-radius: 8rpx; }
+
+/* 学生列表 */
+.student-list { display: flex; flex-direction: column; gap: 12rpx; }
+.student-row { display: flex; align-items: center; background: #fff; border-radius: 12rpx; padding: 20rpx; box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.03); }
+.s-tag { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; flex-shrink: 0; }
+.exam-tag { color: #4A90E2; background: rgba(74,144,226,0.08); }
